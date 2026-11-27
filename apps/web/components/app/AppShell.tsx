@@ -129,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <aside className={cn('app-sidebar', mobileOpen && 'app-sidebar--open')} aria-label="BELL terminal navigation">
             <div className="app-sidebar__brand-row">
               <Link href="/" aria-label="BELL home" className="app-brand">
-                <Image src="/assets/bell-logo-transparent.png" alt="" aria-hidden="true" width={48} height={48} className="app-brand__logo" priority />
+                <Image src="/assets/bell-mark-angular-transparent.png" alt="" aria-hidden="true" width={48} height={48} className="app-brand__logo" priority />
                 <span><BellWordmark className="app-brand__name" /><small className="app-brand__descriptor">MARKET TERMINAL</small></span>
               </Link>
               <button type="button" className="app-menu-toggle app-menu-toggle--close" aria-label="Close navigation" onClick={() => setMobileOpen(false)}>

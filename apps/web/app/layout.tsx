@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   description:
     'BELL is an independent Uniswap v4 liquidity protocol for session-aware token pools on BNB Smart Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
   icons: {
-    icon: [{ url: '/assets/bell-logo-transparent.png', type: 'image/png' }],
-    apple: [{ url: '/assets/bell-logo-transparent.png', type: 'image/png' }],
+    icon: [{ url: '/assets/bell-mark-angular-transparent.png', type: 'image/png' }],
+    apple: [{ url: '/assets/bell-mark-angular-transparent.png', type: 'image/png' }],
   },
   openGraph: {
     title: 'BELL: Session-aware liquidity on BNB Smart Chain',

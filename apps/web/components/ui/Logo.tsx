@@ -5,7 +5,7 @@ import { cn } from '@/lib/format';
 /** The official BELL brand mark used throughout the site and app. */
 export function LogoMark({ className, size = 32 }: { className?: string; size?: number }) {
   return (
-    <Image src="/assets/bell-logo-transparent.png" alt="" aria-hidden="true" width={size} height={size} className={cn('block shrink-0 object-contain', className)} />
+    <Image src="/assets/bell-mark-angular-transparent.png" alt="" aria-hidden="true" width={size} height={size} className={cn('block shrink-0 object-contain', className)} />
   );
 }
 
