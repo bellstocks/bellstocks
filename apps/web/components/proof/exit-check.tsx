@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Check, X } from "lucide-react";
-import { KEEPER_URL, explorerAddress } from "@/config/mainnet";
+import { explorerAddress } from "@/config/robinhood-archive";
 import { EXPECTED_BELL_FLAGS, PERMISSION_BITS, checkHook, isAddress } from "@/lib/hook-flags";
 
 /* The same arithmetic as scripts/verify-exit-liveness.ts, run in your browser: the low 14 bits of a hook's address
@@ -18,23 +18,7 @@ export function ExitTable({ initial, generatedAt }: { initial: ProofHook[]; gene
   const [hooks, setHooks] = useState<ProofHook[]>(initial);
   const [source, setSource] = useState<Source>({ kind: "snapshot", at: generatedAt });
 
-  useEffect(() => {
-    const ctl = new AbortController();
-    (async () => {
-      try {
-        const res = await fetch(`${KEEPER_URL}/pools`, { signal: ctl.signal, headers: { accept: "application/json" } });
-        if (!res.ok) throw new Error(String(res.status));
-        const body = (await res.json()) as { blockNumber?: number; pools?: { hook: string; poolId: string; token0: string; token1: string }[] };
-        if (!Array.isArray(body.pools) || body.pools.length === 0) throw new Error("empty");
-        const known = new Map(initial.map((h) => [h.poolId.toLowerCase(), h.pair]));
-        setHooks(body.pools.map((p) => ({ pair: known.get(p.poolId.toLowerCase()) ?? "New pool", poolId: p.poolId, hook: p.hook })));
-        setSource({ kind: "live", block: Number(body.blockNumber ?? 0) });
-      } catch {
-        if (!ctl.signal.aborted) setSource({ kind: "unreachable", at: generatedAt });
-      }
-    })();
-    return () => ctl.abort();
-  }, [initial, generatedAt]);
+  // Historical snapshot only; BSC does not reuse these hooks or receipts.
 
   const rows = useMemo(() => hooks.map((h) => ({ ...h, c: checkHook(h.hook) })), [hooks]);
   const failed = rows.filter((r) => !r.c.pass).length;

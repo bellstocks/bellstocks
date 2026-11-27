@@ -1,4 +1,5 @@
 "use client";
+import { requireBscDeployment } from '@/config/network';
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { HOOK_FALLBACK, KEEPER_URL, VERIFIED_COUNT, BELL_CONTRACT_COUNT } from "@/config/mainnet";
@@ -24,6 +25,7 @@ const LiveContext = createContext<LiveData>(initial);
 export const useLive = () => useContext(LiveContext);
 
 async function getJson(path: string) {
+  requireBscDeployment();
   const response = await fetch(`${KEEPER_URL}${path}`, { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`${path} ${response.status}`);
   return response.json();
@@ -74,7 +76,7 @@ export function LiveStrip() {
   const live = useLive();
   const funded = live.pools.filter((p) => p.funded).length;
   const cells: [string, string, string][] = [
-    ["Robinhood Chain", "4663", live.block === null ? "block —" : `block ${fmt(live.block)}`],
+    ["BNB Smart Chain", "56", live.block === null ? "block —" : `block ${fmt(live.block)}`],
     ["Pools", live.state === "ok" ? String(live.pools.length) : "—", live.state === "ok" ? `${funded} with liquidity` : "reading directory"],
     ["Auctions bound", fmt(live.boundAuctions), live.keeper ? `keeper ${live.keeper}` : "keeper —"],
     ["BELL contracts", `${VERIFIED_COUNT}/${BELL_CONTRACT_COUNT}`, "source verified on Sourcify"],

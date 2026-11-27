@@ -1,3 +1,5 @@
+import { bscMainnet } from '../config/network';
+import { switchToBsc } from './switch-chain.mjs';
 import type { EIP1193Provider } from 'viem';
 
 export type WalletId = 'metamask' | 'rabby' | 'coinbase' | 'okx' | 'trust' | 'phantom';
@@ -108,21 +110,8 @@ export async function connectSelectedWallet(id: WalletId) {
   const accounts = await provider.request({ method: 'eth_requestAccounts' }) as string[];
   const account = accounts?.[0];
   if (!account) throw new Error('No account was returned by the wallet.');
-  try {
-    await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x1237' }] });
-  } catch (error) {
-    if ((error as { code?: number })?.code === 4902) {
-      try {
-        await provider.request({ method: 'wallet_addEthereumChain', params: [{
-          chainId: '0x1237', chainName: 'Robinhood Chain',
-          nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-          rpcUrls: ['https://rpc.mainnet.chain.robinhood.com'],
-          blockExplorerUrls: ['https://robinhoodchain.blockscout.com'],
-        }] });
-      } catch { /* connect on the current chain; the account menu will offer a switch */ }
-    }
-    // User rejection or a wallet-specific switch failure should not block account connection.
-  }
+  try { await switchToBsc(provider, bscMainnet); }
+  catch { /* Keep the account connected; the network menu offers another switch. */ }
   saveSelectedWallet(id);
   setWalletDisconnected(false);
   return { provider, account: account as `0x${string}` };

@@ -107,7 +107,7 @@ export function SwapProgressModal({
             <TokenPair symbols={[inputSymbol, outputSymbol]} size={28} />
             <div>
               <p className="app-create-modal__eyebrow">
-                ROBINHOOD CHAIN 4663 · BELLROUTER
+                BNB SMART CHAIN 56 · BELLROUTER
               </p>
               <h2 id="swap-modal-title" className="app-create-modal__title">
                 {title}
@@ -270,7 +270,7 @@ export function SwapProgressModal({
                     <p className="text-xs font-semibold text-ink">Mainnet Block Confirmation</p>
                     <p className="text-[11px] text-dim">
                       {isSuccess
-                        ? 'Confirmed on Robinhood Chain Mainnet.'
+                        ? 'Confirmed on BNB Smart Chain Mainnet.'
                         : txHash
                         ? 'Mining transaction receipt…'
                         : 'Pending transaction submission.'}
@@ -290,7 +290,7 @@ export function SwapProgressModal({
                       {txHash}
                     </code>
                     <a
-                      href={`https://robinhoodchain.blockscout.com/tx/${txHash}`}
+                      href={`https://bscscan.com/tx/${txHash}`}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="inline-flex shrink-0 items-center gap-1.5 border border-line px-2.5 py-1 font-mono text-[10px] uppercase text-ion hover:border-ion"
@@ -309,7 +309,7 @@ export function SwapProgressModal({
         <div className="app-create-modal__footer">
           <div className="flex items-center gap-2 text-[11px] text-dim">
             <ShieldCheck size={14} className="text-ion" />
-            <span>Robinhood Chain Mainnet (4663)</span>
+            <span>BNB Smart Chain Mainnet (56)</span>
           </div>
 
           <div className="flex items-center gap-2">

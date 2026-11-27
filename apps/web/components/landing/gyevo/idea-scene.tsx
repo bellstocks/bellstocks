@@ -151,7 +151,7 @@ export function IdeaScene() {
               Market hours change. <em className="o">Pool rules adapt.</em>
             </h2>
             <p className="lp-lead lp-ie">
-              BELL provides liquidity pools that can include Robinhood Stock Tokens. Regular, extended and overnight sessions carry different data and liquidity conditions.
+              BELL provides session-aware liquidity pools on BNB Smart Chain. Regular, extended and overnight sessions carry different data and liquidity conditions.
             </p>
             <p className="lp-body lp-ie">
               BELL applies session fees and bounded flow limits around the clock. Pools price from their own liquidity, or from a live external check when one is configured.

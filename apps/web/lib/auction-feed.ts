@@ -1,3 +1,4 @@
+import { requireBscDeployment } from '../config/network';
 import type { Address } from 'viem';
 import { MAINNET } from '@/lib/mainnet-live';
 
@@ -30,9 +31,12 @@ const toOrder = (o: any): FeedOrder => ({
 });
 
 async function getJson(url: string) {
+  requireBscDeployment();
   const response = await fetch(url, { headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`Auction feed unavailable (${response.status})`);
-  return response.json();
+  const body = await response.json();
+  if (Number(body.chainId) !== MAINNET.chainId) throw new Error('Auction feed returned the wrong chain');
+  return body;
 }
 
 export async function fetchAuctionFeed(poolIds: string[]): Promise<Record<string, FeedAuction>> {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { LIVE_READY } from '@/config/network';
 import { MAINNET } from '@/lib/mainnet-live';
 
 type AssetStatus = {
@@ -19,6 +20,7 @@ export function MainnetSessionFeedStatus() {
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
+    if (!LIVE_READY) { setUnavailable(true); return; }
     let active = true;
     const endpoint = MAINNET.quoteUrl.replace(/\/quote$/, '/status');
     const refresh = async () => {

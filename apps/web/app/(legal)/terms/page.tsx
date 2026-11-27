@@ -6,7 +6,7 @@ import { LegalPage, type LegalSection } from "@/components/legal/legal-page";
 
 export const metadata: Metadata = {
   title: "Terms of use",
-  description: "The terms for using the BELL interface and protocol on Robinhood Chain: what BELL is, what it is not, and the risks of trading and providing liquidity.",
+  description: "The terms for using the BELL interface and protocol on BNB Smart Chain: what BELL is, what it is not, and the risks of trading and providing liquidity.",
   alternates: { canonical: "/terms/" },
 };
 
@@ -17,7 +17,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          BELL is an independent, wallet-connected interface and a set of smart contracts for Uniswap v4 pools on Robinhood Chain Mainnet. A BELL pool applies a market-hours schedule to its fees and limits. The interface lets you read pools, swap, create and seed a pool, manage positions, and take part in an Opening Bell Auction.
+          BELL is an independent, wallet-connected interface and a protocol for Uniswap v4 pools targeting BNB Smart Chain Mainnet. Live trading requires configured BSC contracts and services. A BELL pool applies a market-hours schedule to its fees and limits. The interface lets you read pools, swap, create and seed a pool, manage positions, and take part in an Opening Bell Auction.
         </p>
         <p>
           BELL is software. It is not a broker, exchange, custodian, or financial institution, and it does not hold your assets. You act through your own wallet, and the smart contracts execute what you sign.
@@ -111,7 +111,7 @@ const sections: LegalSection[] = [
     title: "Third-party services",
     body: (
       <p>
-        BELL depends on services it does not control: your wallet, RPC providers, block explorers, hosting, Robinhood Chain itself, and the price feeds a pool may read. If one of them is down, wrong, or changes, BELL can be slow, incomplete, or unavailable. Their own terms apply to your use of them.
+        BELL depends on services it does not control: your wallet, RPC providers, block explorers, hosting, BNB Smart Chain itself, and the price feeds a pool may read. If one of them is down, wrong, or changes, BELL can be slow, incomplete, or unavailable. Their own terms apply to your use of them.
       </p>
     ),
   },
@@ -141,7 +141,7 @@ const sections: LegalSection[] = [
     title: "Changes and contact",
     body: (
       <p>
-        These terms can change as the product does. The date at the top says which version you are reading, and continued use after a change means you accept it. Questions go to <a href="https://x.com/BELLdexFi" target="_blank" rel="noopener noreferrer">@BELLdexFi on X</a>.
+        These terms can change as the product does. The date at the top says which version you are reading, and continued use after a change means you accept it. Questions go to <a href="https://x.com/belldexfixyz" target="_blank" rel="noopener noreferrer">@belldexfixyz on X</a>.
       </p>
     ),
   },

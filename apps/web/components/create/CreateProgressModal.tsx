@@ -24,7 +24,7 @@ import type { CreateResult, CreateStage } from '@/lib/mainnet-create-flow';
 const STAGE_TITLES: Record<string, string> = {
   preflight: 'Mainnet checks',
   prepared: 'Preflight verification',
-  wrap: 'Wrap WETH',
+  wrap: 'Wrap WBNB',
   approve: 'Token approval',
   health: 'Market health',
   create: 'Create and seed',
@@ -226,7 +226,7 @@ export function CreateProgressModal({
             <TokenPair symbols={[stockSymbol, counterSymbol]} size={28} />
             <div>
               <p className="app-create-modal__eyebrow">
-                ROBINHOOD CHAIN 4663 · UNISWAP V4 POOL
+                BNB SMART CHAIN 56 · UNISWAP V4 POOL
               </p>
               <h2 id="create-modal-title" className="app-create-modal__title">
                 {stockSymbol} / {counterSymbol}
@@ -342,7 +342,7 @@ export function CreateProgressModal({
                     </Link>
 
                     <a
-                      href={`https://robinhoodchain.blockscout.com/tx/${result.createHash}`}
+                      href={`https://bscscan.com/tx/${result.createHash}`}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="inline-flex min-h-9 items-center justify-center gap-2 border border-line bg-surface px-3 font-mono text-xs uppercase text-muted hover:text-ink"
@@ -359,7 +359,7 @@ export function CreateProgressModal({
                 <div className="border border-line bg-surface/50 p-3.5 space-y-2 text-xs">
                   <div className="flex justify-between text-dim font-mono text-[9px] uppercase">
                     <span>Target Network</span>
-                    <span className="text-ink">Robinhood Chain · 4663</span>
+                    <span className="text-ink">BNB Smart Chain · 56</span>
                   </div>
                   <div className="flex justify-between text-dim font-mono text-[9px] uppercase">
                     <span>Pricing Engine</span>
@@ -425,7 +425,7 @@ export function CreateProgressModal({
 
                         {step.txHash && (
                           <a
-                            href={`https://robinhoodchain.blockscout.com/tx/${step.txHash}`}
+                            href={`https://bscscan.com/tx/${step.txHash}`}
                             target="_blank"
                             rel="noreferrer noopener"
                             className="app-pipeline-step__tx-link"
@@ -467,7 +467,7 @@ export function CreateProgressModal({
                             <span>{item.message}</span>
                             {item.hash && (
                               <a
-                                href={`https://robinhoodchain.blockscout.com/tx/${item.hash}`}
+                                href={`https://bscscan.com/tx/${item.hash}`}
                                 target="_blank"
                                 rel="noreferrer noopener"
                                 className="text-ion underline ml-1"

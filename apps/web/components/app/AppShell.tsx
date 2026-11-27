@@ -86,7 +86,7 @@ function ChainGuard() {
   return (
     <div role="alert" data-state={wallet.wrongChain ? 'warning' : 'error'} className="app-chain-guard">
       {wallet.wrongChain
-        ? 'Wrong network. Switch to Robinhood Chain Mainnet (4663) before continuing.'
+        ? 'Wrong network. Switch to BNB Smart Chain Mainnet (56) before continuing.'
         : wallet.error}
     </div>
   );
@@ -159,14 +159,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <p className="app-sidebar__section-label">Network</p>
               <div className="app-sidebar__network-card">
                 <span className="app-sidebar__network-label">Connected network</span>
-                <span className="app-sidebar__network-brand" role="img" aria-label="Robinhood Chain">
+                <span className="app-sidebar__network-brand" role="img" aria-label="BNB Smart Chain">
                   <span className="app-sidebar__network-logo" aria-hidden="true" />
                   <b aria-hidden="true">Chain</b>
                 </span>
-                <span>Mainnet · Chain 4663</span>
+                <span>Mainnet · Chain 56</span>
               </div>
-              <a className="app-sidebar__reference" href="https://robinhoodchain.blockscout.com/" target="_blank" rel="noreferrer noopener">Block explorer <span aria-hidden="true">↗</span></a>
-              <a className="app-sidebar__social" href="https://x.com/BELLdexFi" target="_blank" rel="noopener noreferrer"><FaXTwitter aria-hidden="true" /> Follow BELL on X <span aria-hidden="true">↗</span></a>
+              <a className="app-sidebar__reference" href="https://bscscan.com/" target="_blank" rel="noreferrer noopener">Block explorer <span aria-hidden="true">↗</span></a>
+              <a className="app-sidebar__social" href="https://x.com/belldexfixyz" target="_blank" rel="noopener noreferrer"><FaXTwitter aria-hidden="true" /> Follow BELL on X <span aria-hidden="true">↗</span></a>
             </div>
           </aside>
 
@@ -200,10 +200,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <footer className="app-footer">
               <div className="app-footer__inner">
-                <span>Robinhood Chain Mainnet · 4663</span>
+                <span>BNB Smart Chain Mainnet · 56</span>
                 <span>Noncustodial Uniswap v4 infrastructure.</span>
                 <span>Fees and caps do not guarantee fills or returns.</span>
-                <a className="app-footer__social" href="https://x.com/BELLdexFi" target="_blank" rel="noopener noreferrer" aria-label="BELL on X"><FaXTwitter aria-hidden="true" /> BELL on X ↗</a>
+                <a className="app-footer__social" href="https://x.com/belldexfixyz" target="_blank" rel="noopener noreferrer" aria-label="BELL on X"><FaXTwitter aria-hidden="true" /> BELL on X ↗</a>
               </div>
             </footer>
           </div>

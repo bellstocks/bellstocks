@@ -7,7 +7,7 @@ import { V4Page } from "@/components/v4/v4-page";
 
 const title = "BELL v4 & Ecosystem";
 const description =
-  "Where BELL fits between Robinhood Chain, Uniswap v4, Hyperliquid and Elysium, what is live and what is not, and every mainnet address. Each claim carries an honest status.";
+  "Where BELL fits between BNB Smart Chain, Uniswap v4, Hyperliquid and Elysium, what is live and what is not, and every mainnet address. Each claim carries an honest status.";
 
 export const metadata: Metadata = {
   title,

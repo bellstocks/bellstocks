@@ -247,7 +247,7 @@ export function PositionActionModal({
                     <p className="text-xs font-semibold text-ink">Mainnet Block Receipt</p>
                     <p className="text-[11px] text-dim">
                       {isSuccess
-                        ? 'Confirmed on Robinhood Chain Mainnet.'
+                        ? 'Confirmed on BNB Smart Chain Mainnet.'
                         : hash
                         ? 'Waiting for block receipt…'
                         : 'Awaiting submission.'}
@@ -267,7 +267,7 @@ export function PositionActionModal({
                       {hash}
                     </code>
                     <a
-                      href={`https://robinhoodchain.blockscout.com/tx/${hash}`}
+                      href={`https://bscscan.com/tx/${hash}`}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="inline-flex shrink-0 items-center gap-1.5 border border-line px-2.5 py-1 font-mono text-[10px] uppercase text-ion hover:border-ion"

@@ -11,7 +11,7 @@ import { StatusBadge } from "./status-badge";
    reverse too. The four lines of the claim follow the same numbers, so each one lands with its form. */
 
 const BEATS = [
-  { role: "The stadium", line: "Robinhood Chain has the stock tokens." },
+  { role: "The stadium", line: "BELL now targets BNB Smart Chain." },
   { role: "The engine", line: "Uniswap has the engine." },
   { role: "The scoreboard", line: "Hyperliquid has the 24/7 price." },
   { role: "The bell", line: "BELL holds the bell." },
@@ -66,7 +66,7 @@ export function V4Hero() {
         className="v4-stage"
         ref={stageRef}
         data-lp-box
-        data-live="1"
+        data-live="0"
         data-beat="0"
         style={{ ["--h" as string]: 0, ["--k" as string]: 0, ["--q" as string]: 0, ["--e" as string]: 1 }}
       >
@@ -75,7 +75,7 @@ export function V4Hero() {
         <div className="v4-shade" aria-hidden="true" />
 
         <div className="v4-hero">
-          <p className="v4-label">BELL v4 / LIVE + ROADMAP</p>
+          <p className="v4-label">BELL v4 / BSC + ROADMAP</p>
           <h1 className="v4-h1" id="v4-title">
             The market finally has <em>a bell.</em>
           </h1>
@@ -88,8 +88,7 @@ export function V4Hero() {
             ))}
           </div>
           <div className="v4-cta">
-            <Link className="lp-btn lp-btn--primary" href="/swap/">Swap <StatusBadge status="LIVE" /></Link>
-            <a className="lp-btn lp-btn--ghost" href="#contracts">See contracts</a>
+            <Link className="lp-btn lp-btn--primary" href="/swap/">Swap <StatusBadge status="PLANNED" /></Link>
           </div>
         </div>
 
@@ -115,7 +114,7 @@ export function BellSculpture() {
     <div
       className="v4-sculpt"
       data-lp-box
-      data-live="1"
+      data-live="0"
       style={{ ["--h" as string]: 1, ["--k" as string]: 1, ["--q" as string]: 0, ["--e" as string]: 1 }}
       aria-hidden="true"
     >

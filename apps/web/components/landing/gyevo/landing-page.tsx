@@ -24,7 +24,7 @@ export function LandingPage() {
       <LandingNav appName="BELL" />
 
       <main className="lp-curtain" id="lp-content">
-        <CoverReveal tagline="Robinhood Stock Tokens. Pools anyone can trade." />
+        <CoverReveal tagline="BNB Smart Chain. Session-aware liquidity." />
         <IdeaScene />
         <PathSection />
         <ProductPathsSection />

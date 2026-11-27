@@ -10,6 +10,7 @@ import { makeClients, useWallet } from '@/lib/wallet';
 import { AppLoadingState } from '@/components/app/AppLoadingState';
 import { TokenPair } from '@/components/ui/TokenLogo';
 import { Button } from '@/components/ui/primitives';
+import { LIVE_READY } from '@/config/network';
 
 /**
  * The Opening Bell Auction matches eligible peer orders at one uniform price before ordinary
@@ -149,7 +150,7 @@ function AuctionCard({ view, now, wallet, refresh }: { view: AuctionView; now: n
     try {
       setBusy(true); setError(''); setMessage('');
       const { publicClient, walletClient } = makeClients(wallet.provider);
-      if (await publicClient.getChainId() !== 4663) throw new Error('Switch your wallet to Robinhood Chain Mainnet.');
+      if (await publicClient.getChainId() !== 56) throw new Error('Switch your wallet to BNB Smart Chain Mainnet.');
       const amount = parseUnits(isBuyer ? buyAmount : sellAmount, isBuyer ? quote.decimals : base.decimals);
       const humanLimit18 = parseUnits(isBuyer ? buyLimit : sellLimit, 18);
       if (amount <= 0n || humanLimit18 <= 0n) throw new Error('Enter an amount and a positive USDG-per-stock limit.');
@@ -366,7 +367,7 @@ export default function AuctionPage() {
         <span>
           {loading
             ? 'Reading live auction state'
-            : `${views.length} bound auction${views.length === 1 ? '' : 's'} on Robinhood Chain`}
+            : `${views.length} bound auction${views.length === 1 ? '' : 's'} on BNB Smart Chain`}
         </span>
         <Button variant="outline" size="sm" disabled={loading} onClick={() => setRevision((v) => v + 1)}>
           <RefreshCw className={`h-4 w-4${loading ? ' animate-spin' : ''}`} /> Refresh
@@ -374,7 +375,7 @@ export default function AuctionPage() {
       </div>
 
       {loading && views.length === 0 && <AppLoadingState label="Reading live auction state" variant="cards" />}
-      {error && (
+      {LIVE_READY && error && (
         <div className="border border-down/40 bg-down/5 p-5 text-sm text-down" role="alert">
           {error}
         </div>

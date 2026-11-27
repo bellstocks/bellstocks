@@ -60,7 +60,7 @@ export function WalletButton() {
     }).catch(() => { if (!cancelled) setBalance('Unavailable'); })
       .finally(() => { if (!cancelled) setBalanceLoading(false); });
     return () => { cancelled = true; };
-  }, [menuOpen, wallet.provider, wallet.account]);
+  }, [menuOpen, wallet.provider, wallet.account, wallet.chainId]);
 
   async function selectWallet(id: WalletId) {
     setPending(id);
@@ -104,10 +104,10 @@ export function WalletButton() {
             <div><span>Connected with</span><strong>{connectedOption?.name ?? 'EVM Wallet'}</strong></div>
             <span className="app-wallet-popover__connected">Connected</span>
           </div>
-          <div className="app-wallet-popover__network"><span>NETWORK</span><strong>{wallet.wrongChain ? 'Unsupported network' : 'Robinhood Chain'} <small>{chainHex ? `· ${parseInt(chainHex, 16)}` : '· 4663'}</small></strong></div>
-          <div className="app-wallet-popover__balance"><span>WALLET BALANCE</span><strong>{balanceLoading ? 'Reading balance…' : balance === null ? '—' : `${balance} ETH`}</strong><small>Native balance · for network fees</small></div>
+          <div className="app-wallet-popover__network"><span>NETWORK</span><strong>{wallet.wrongChain ? 'Unsupported network' : 'BNB Smart Chain'} <small>{chainHex ? `· ${parseInt(chainHex, 16)}` : '· 56'}</small></strong></div>
+          <div className="app-wallet-popover__balance"><span>WALLET BALANCE</span><strong>{balanceLoading ? 'Reading balance…' : balance === null ? '—' : `${balance} ${wallet.wrongChain ? '(unsupported network)' : 'BNB'}`}</strong><small>Native balance · for network fees</small></div>
           <div className="app-wallet-popover__address"><span>ACCOUNT</span><code>{wallet.account.slice(0, 10)}…{wallet.account.slice(-8)}</code></div>
-          {wallet.wrongChain && <button type="button" className="app-wallet-popover__switch" onClick={() => void wallet.switchChain(4663)}>Switch to Robinhood Chain</button>}
+          {wallet.wrongChain && <button type="button" className="app-wallet-popover__switch" onClick={() => void wallet.switchChain(56)}>Switch to BNB Smart Chain</button>}
           <div className="app-wallet-popover__actions">
             <button type="button" onClick={() => void copyAddress()}>{copied ? <Check aria-hidden="true" /> : <Clipboard aria-hidden="true" />}{copied ? 'Copied' : 'Copy address'}</button>
             <button type="button" onClick={() => { wallet.disconnect(); setMenuOpen(false); }}><LogOut aria-hidden="true" />Disconnect</button>
@@ -119,7 +119,7 @@ export function WalletButton() {
         <div className="app-wallet-modal-backdrop" onClick={() => setModalOpen(false)}>
           <section className="app-wallet-modal" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title" onClick={(event) => event.stopPropagation()}>
             <header className="app-wallet-modal__header"><div><span>CONNECT TO BELL</span><h2 id="wallet-modal-title">Choose a wallet</h2></div><button type="button" aria-label="Close wallet picker" onClick={() => setModalOpen(false)}><X aria-hidden="true" /></button></header>
-            <p className="app-wallet-modal__description">Connect an EVM wallet to Robinhood Chain. Your wallet stays in control of every transaction.</p>
+            <p className="app-wallet-modal__description">Connect an EVM wallet to BNB Smart Chain. Your wallet stays in control of every transaction.</p>
             <div className="app-wallet-options">
               {WALLET_OPTIONS.map((option) => {
                 const isDetected = detected.includes(option.id);
@@ -136,7 +136,7 @@ export function WalletButton() {
               })}
             </div>
             {error && <p className="app-wallet-modal__error" role="alert">{error}</p>}
-            <footer className="app-wallet-modal__footer">Robinhood Chain <span>·</span> Chain ID 4663</footer>
+            <footer className="app-wallet-modal__footer">BNB Smart Chain <span>·</span> Chain ID 56</footer>
           </section>
         </div>
       )}

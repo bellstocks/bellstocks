@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import poolLenses from '@/content/mainnet-pool-lenses.json';
+import poolLenses from '@/config/bsc-pools';
 import { PoolVerificationPage } from '@/components/pool/pool-verification-page';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  if (poolLenses.chainId !== 4663) return [];
+  if (poolLenses.chainId !== 56) return [];
   return poolLenses.pools
     .filter((pool) => /^0x[0-9a-f]{64}$/i.test(pool.poolId))
     .map((pool) => ({ poolId: pool.poolId }));
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageParameters): Promise<Meta
   const pool = poolLenses.pools.find((item) => item.poolId.toLowerCase() === poolId.toLowerCase());
   return {
     title: pool ? `Verify pool ${pool.poolId.slice(0, 10)}…` : 'Verify BELL pool',
-    description: 'Read a BELL pool’s hook, session fee, swap limits, and transaction receipts from Robinhood Chain.',
+    description: 'Read a BELL pool’s hook, session fee, swap limits, and transaction receipts from BNB Smart Chain.',
     alternates: { canonical: `/pool/${poolId}/` },
   };
 }

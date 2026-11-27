@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
+import { requireBscDeployment } from '@/config/network';
 import { KEEPER_URL, EXPLORER, CONTRACT_GROUPS } from '@/config/mainnet';
-import verification from '@/content/mainnet-verification.json';
-import lensMap from '@/content/mainnet-pool-lenses.json';
+import verification from '@/config/bsc-verification';
+import lensMap from '@/config/bsc-pools';
 import { LandingEffects } from '@/components/landing/gyevo/landing-effects';
 import { LandingNav, LANDING_SECTIONS } from '@/components/landing/gyevo/landing-nav';
 import '@/components/landing/gyevo/landing.css';
@@ -50,9 +51,10 @@ export function IntegrationsPage() {
     setError('');
     setAuctionsLoaded(false);
     try {
+      requireBscDeployment();
       const response = await fetch(`${KEEPER_URL}/pools`, { cache: 'no-store', signal });
       const body = await response.json();
-      if (!response.ok || Number(body.chainId) !== 4663 || !Array.isArray(body.pools)) {
+      if (!response.ok || Number(body.chainId) !== 56 || !Array.isArray(body.pools)) {
         throw new Error(body?.error ?? 'Pool directory returned an invalid Mainnet response');
       }
       setDirectory(body as PoolDirectory);
@@ -80,7 +82,7 @@ export function IntegrationsPage() {
     <LandingNav appName="BELL" sections={LANDING_SECTIONS} base="/" />
     <main id="main" className="legal__main">
       <header className="legal__head lp-wrap">
-        <p className="lp-eyebrow">Protocol integration pack · chain 4663</p>
+        <p className="lp-eyebrow">Protocol integration pack · chain 56</p>
         <h1 className="legal__title proof__title">Build against BELL. <em>Verify every route.</em></h1>
         <p className="legal__lead">A live directory, session-fee receipts, auction status, and deployed contracts. Per-pool Lens preflight reads the deployed, registered Lens for each supported pool.</p>
         <p className="legal__date">{directory ? `Observed at block ${directory.blockNumber}` : 'Live snapshot not loaded'} · {directory?.observedAt ?? 'Refresh to read the current directory'}</p>
@@ -97,7 +99,7 @@ export function IntegrationsPage() {
 
         <div className="legal__body">
           <section id="directory" className="integrations__section" aria-labelledby="directory-title">
-            <div className="integrations__section-head"><div><p className="lp-eyebrow">Live factory directory</p><h2 id="directory-title">Pools on Robinhood Chain</h2></div><button type="button" onClick={() => setRevision((value) => value + 1)} disabled={busy} className="integrations__refresh"><RefreshCw size={14} className={busy ? 'integrations__spin' : ''} aria-hidden="true" /> Refresh</button></div>
+            <div className="integrations__section-head"><div><p className="lp-eyebrow">Live factory directory</p><h2 id="directory-title">Pools on BNB Smart Chain</h2></div><button type="button" onClick={() => setRevision((value) => value + 1)} disabled={busy} className="integrations__refresh"><RefreshCw size={14} className={busy ? 'integrations__spin' : ''} aria-hidden="true" /> Refresh</button></div>
             {error && <p className="integrations__error" role="alert">Live pool directory unavailable: {error}</p>}
             {busy && !directory && <p className="pf-dim">Reading the live pool directory…</p>}
             {directory?.pools.length === 0 && <p className="pf-dim">The factory has no pools in this snapshot.</p>}
@@ -109,7 +111,7 @@ export function IntegrationsPage() {
                   <td><code>{pool.poolId.slice(0, 12)}…</code></td><td>{pair}</td>
                   <td><a href={`${EXPLORER}/address/${pool.hook}`} target="_blank" rel="noreferrer">{pool.hook.slice(0, 8)}…</a></td>
                   <td>{auction?.address ? <a href={`${EXPLORER}/address/${auction.address}`} target="_blank" rel="noreferrer">LIVE · {auction.stageLabel ?? `stage ${auction.stage}`}</a> : auctionsLoaded ? 'No auction bound' : pool.hasAuction === true ? 'Bound · details unavailable' : 'Unavailable'}</td>
-                  <td>{pool.lens ? <><a href={`${EXPLORER}/address/${pool.lens}`} target="_blank" rel="noreferrer">DEPLOYED</a> · <a href={`https://sourcify.dev/server/v2/contract/4663/${pool.lens}?fields=all`} target="_blank" rel="noreferrer">SOURCE</a></> : 'PLANNED'}</td>
+                  <td>{pool.lens ? <><a href={`${EXPLORER}/address/${pool.lens}`} target="_blank" rel="noreferrer">DEPLOYED</a> · <a href={`https://sourcify.dev/server/v2/contract/56/${pool.lens}?fields=all`} target="_blank" rel="noreferrer">SOURCE</a></> : 'PLANNED'}</td>
                   <td><Link href={lensMap.pools.some((entry) => entry.poolId.toLowerCase() === pool.poolId.toLowerCase()) ? `/pool/${pool.poolId}/` : `/pool/?id=${pool.poolId}`}>Verify pool <ArrowUpRight size={12} /></Link></td>
                 </tr>;
               })}</tbody>
@@ -147,7 +149,7 @@ export function IntegrationsPage() {
             <p className="lp-eyebrow">Source and behavior</p><h2 id="errors-title">Custom errors and deployed contracts</h2>
             <ul className="integrations__errors">{REASONS.map(([name, meaning]) => <li key={name}><code>{name}</code><span>{meaning}</span></li>)}</ul>
             <ul className="integrations__contracts">{CONTRACT_GROUPS.flatMap((group) => group.rows).map((contract) => <li key={contract.address}><span>{contract.name}</span><a href={`${EXPLORER}/address/${contract.address}${contract.verified ? '?tab=contract' : ''}`} target="_blank" rel="noreferrer">{contract.verified ? 'LIVE · source match' : 'LIVE · source status unverified'} <ArrowUpRight size={12} /></a></li>)}</ul>
-            <div className="integrations__footer"><Link href="/verify/">Four-step pool verification <ArrowUpRight size={13} /></Link><a href="/integrations/integration-pack.md" target="_blank" rel="noreferrer">Markdown integration pack <ArrowUpRight size={13} /></a><a href="/integrations/bell-integration-pack.pdf" target="_blank" rel="noreferrer">PDF integration pack <ArrowUpRight size={13} /></a></div>
+            <div className="integrations__footer"><Link href="/verify/">Four-step pool verification <ArrowUpRight size={13} /></Link><a href="/integrations/integration-pack.md" target="_blank" rel="noreferrer">Markdown integration pack <ArrowUpRight size={13} /></a><a href="/integrations/bell-integration-pack.pdf" target="_blank" rel="noreferrer">Historical Robinhood PDF <ArrowUpRight size={13} /></a></div>
             {error && <span className="pf-badge" data-pass="0">Live data unavailable</span>}
           </section>
         </div>

@@ -139,7 +139,7 @@ export function LandingNav({ appName, sections = SECTIONS, base = "" }: { appNam
 
         <div className="lp-nav__right">
           {isLanding && <Link className="lp-v4-link" href="/v4/" aria-label="BELL v4 and ecosystem">v4</Link>}
-          <a className="lp-social-link" href="https://x.com/BELLdexFi" target="_blank" rel="noopener noreferrer" aria-label="BELL on X">
+          <a className="lp-social-link" href="https://x.com/belldexfixyz" target="_blank" rel="noopener noreferrer" aria-label="BELL on X">
             <FaXTwitter aria-hidden="true" />
           </a>
           <Link className="lp-pill lp-pill--launch" href="/pools">

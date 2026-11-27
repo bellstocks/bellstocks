@@ -16,7 +16,7 @@ const NO = [
   'No profit or APR promise; repricing can create marked LP loss',
   'Market-price pools have no independent price for the counterasset',
   'Issuer, token, verifier, chain and multisig risk remain external dependencies',
-  'Pool configurations adapt to market sessions on Robinhood Chain Mainnet; pools can be created directly from your wallet.',
+  'Pool configurations adapt to market sessions on BNB Smart Chain Mainnet; pools can be created directly from your wallet.',
 ];
 
 export function Promises() {

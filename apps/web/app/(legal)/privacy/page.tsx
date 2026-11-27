@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
           If you connect a wallet, the interface receives its public address and asks your wallet and the RPC provider for account and chain data, such as balances, allowances, and positions. Amounts and assets you select for a swap or a pool are processed in your browser and your wallet.
         </p>
         <p>
-          A transaction is broadcast to Robinhood Chain only after you approve it in your wallet. It then becomes public chain activity, tied to your address, for good.
+          A transaction is broadcast to BNB Smart Chain only after you approve it in your wallet. It then becomes public chain activity, tied to your address, for good.
         </p>
       </>
     ),
@@ -95,7 +95,7 @@ const sections: LegalSection[] = [
     title: "Changes and contact",
     body: (
       <p>
-        This policy changes when the product does. The date at the top says which version you are reading. Questions go to <a href="https://x.com/BELLdexFi" target="_blank" rel="noopener noreferrer">@BELLdexFi on X</a>.
+        This policy changes when the product does. The date at the top says which version you are reading. Questions go to <a href="https://x.com/belldexfixyz" target="_blank" rel="noopener noreferrer">@belldexfixyz on X</a>.
       </p>
     ),
   },

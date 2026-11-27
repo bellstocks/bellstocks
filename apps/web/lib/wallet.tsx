@@ -10,25 +10,16 @@ import {
   type ReactNode,
 } from 'react';
 import { createPublicClient, createWalletClient, custom, type EIP1193Provider } from 'viem';
-import { defineChain } from 'viem';
+import { bscMainnet, requireBscDeployment } from '../config/network';
+import { guardBscWrites } from './bsc-wallet.mjs';
+import { switchToBsc } from './switch-chain.mjs';
 import { connectSelectedWallet, detectWallet, getInjectedWalletProvider, isWalletDisconnected, loadSelectedWallet, onWalletProvidersChange, requestWalletProviders, saveSelectedWallet, setActiveWalletProvider, setWalletDisconnected, type EvmWalletProvider, type WalletId, WALLET_OPTIONS } from './wallet-options';
 
-/** The app wallet is pinned to Robinhood Chain mainnet. */
-export const CHAINS = {
-  4663: { name: 'Robinhood Chain', short: 'Mainnet' },
-} as const;
-
-export const robinhoodMainnet = defineChain({
-  id: 4663,
-  name: 'Robinhood Chain',
-  network: 'robinhood',
-  nativeCurrency: { decimals: 18, name: 'Ether', symbol: 'ETH' },
-  rpcUrls: { default: { http: ['https://rpc.mainnet.chain.robinhood.com'] }, public: { http: ['https://rpc.mainnet.chain.robinhood.com'] } },
-  blockExplorers: { default: { name: 'Robinhood Explorer', url: 'https://robinhoodchain.blockscout.com' } },
-});
+/** BSC mainnet is the only supported wallet network. */
+export const CHAINS = { 56: { name: 'BNB Smart Chain', short: 'Mainnet' } } as const;
 
 export type SupportedChainId = keyof typeof CHAINS;
-export const isSupportedChain = (id: number | null): id is SupportedChainId => id === 4663;
+export const isSupportedChain = (id: number | null): id is SupportedChainId => id === 56;
 
 export type WalletStatus = 'no-provider' | 'disconnected' | 'connecting' | 'connected';
 
@@ -154,7 +145,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const eth = provider;
     if (!eth) return;
     try {
-      await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: `0x${id.toString(16)}` }] });
+      setError(null);
+      await switchToBsc(eth, bscMainnet);
+      setChainId(Number(BigInt(String(await eth.request({ method: 'eth_chainId' })))));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not switch network');
     }
@@ -191,9 +184,11 @@ export const shortAddress = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 /** Exposed for later SDK wiring (M08/M11 integration); unused in preview mode. */
 export function makeClients(provider: EIP1193Provider) {
   return {
-    publicClient: createPublicClient({ transport: custom(provider), chain: robinhoodMainnet }),
+    publicClient: createPublicClient({ transport: custom(provider), chain: bscMainnet }),
     // Pinning the chain removes the "No chain was provided" class of errors on write calls:
     // viem then knows the chain for signing even when a caller omits the `chain` argument.
-    walletClient: createWalletClient({ transport: custom(provider), chain: robinhoodMainnet }),
+    walletClient: createWalletClient({
+      transport: custom(guardBscWrites(provider, requireBscDeployment)), chain: bscMainnet,
+    }),
   };
 }

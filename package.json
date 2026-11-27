@@ -8,7 +8,7 @@
     "start": "next start apps/web --port 3000 --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit -p apps/web/tsconfig.json",
     "verify": "node scripts/verify.mjs",
-    "test": "node --test apps/web/test/create-calendar.test.mjs apps/web/test/mainnet-create-helpers.test.mjs apps/web/test/swap-calendar.test.mjs apps/web/test/swap-quote.test.mjs"
+    "test": "node --test apps/web/test/create-calendar.test.mjs apps/web/test/mainnet-create-helpers.test.mjs apps/web/test/swap-calendar.test.mjs apps/web/test/swap-quote.test.mjs apps/web/test/bsc-network.test.mjs apps/web/test/mainnet-live-config.test.mjs"
   },
   "dependencies": {
     "@bell/domain": "file:packages/domain",

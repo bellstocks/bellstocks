@@ -20,22 +20,22 @@ const pixel = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.bellstocks.tech'),
-  title: { default: 'BELL: Session-aware Robinhood Stock Token liquidity', template: '%s · BELL' },
+  title: { default: 'BELL: Session-aware liquidity on BNB Smart Chain', template: '%s · BELL' },
   description:
-    'BELL is an independent Uniswap v4 liquidity protocol for Robinhood Stock Tokens on Robinhood Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
+    'BELL is an independent Uniswap v4 liquidity protocol for session-aware token pools on BNB Smart Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
   icons: {
     icon: [{ url: '/assets/bell-logo-transparent.png', type: 'image/png' }],
     apple: [{ url: '/assets/bell-logo-transparent.png', type: 'image/png' }],
   },
   openGraph: {
-    title: 'BELL: Session-aware Robinhood Stock Token liquidity',
-    description: 'An independent Uniswap v4 protocol for Robinhood Stock Token pools on Robinhood Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
+    title: 'BELL: Session-aware liquidity on BNB Smart Chain',
+    description: 'An independent Uniswap v4 protocol for session-aware token pools on BNB Smart Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
     images: ['/assets/hero-bell.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BELL: Session-aware Robinhood Stock Token liquidity',
-    description: 'An independent Uniswap v4 protocol for Robinhood Stock Token pools on Robinhood Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
+    title: 'BELL: Session-aware liquidity on BNB Smart Chain',
+    description: 'An independent Uniswap v4 protocol for session-aware token pools on BNB Smart Chain Mainnet. Pools can follow a live external price check or trade on their own market price.',
     images: ['/assets/hero-bell.jpg'],
   },
 };

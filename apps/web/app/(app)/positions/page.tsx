@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/primitives';
 import { TokenPair } from '@/components/ui/TokenLogo';
 import { AppLoadingState } from '@/components/app/AppLoadingState';
 import { PositionActionModal, type PositionOperation } from '@/components/positions/PositionActionModal';
+import { LIVE_READY, DEPLOYMENT_MESSAGE } from '@/config/network';
 import { MAINNET, readLivePools, type LivePool, tokenAbi } from '@/lib/mainnet-live';
 import { makeClients, useWallet } from '@/lib/wallet';
 // @ts-expect-error Shared protocol codec is browser-safe and encodes the pinned public PositionManager path.
@@ -19,7 +20,7 @@ const positionAbi = parseAbi([
   'function getPoolAndPositionInfo(uint256 tokenId) view returns ((address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks),uint256 info)',
   'function getPositionLiquidity(uint256 tokenId) view returns (uint128)',
 ]);
-const explorer = 'https://robinhoodchain.blockscout.com/tx/';
+const explorer = 'https://bscscan.com/tx/';
 type Position = { id: bigint; pool: LivePool; liquidity: bigint; lower: number; upper: number };
 
 function tickRange(info: bigint) {
@@ -49,7 +50,7 @@ function PositionCard({ position, refresh }: { position: Position; refresh: () =
     setBusy(true); setStatus('Preparing a direct PositionManager transaction…'); setHash('');
     try {
       const { publicClient, walletClient } = makeClients(wallet.provider);
-      if (await publicClient.getChainId() !== MAINNET.chainId) throw new Error('Switch your wallet to BELL Mainnet (4663).');
+      if (await publicClient.getChainId() !== MAINNET.chainId) throw new Error('Switch your wallet to BELL Mainnet (56).');
       const chainNow = BigInt(Math.floor(Date.now() / 1000));
       const amounts = [
         parseUnits(amount0 || '0', position.pool.legs[0].decimals),
@@ -146,11 +147,11 @@ export default function PositionsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const refresh = useCallback(async () => {
-    if (!wallet.account || !wallet.provider || wallet.chainId !== MAINNET.chainId) { setPositions([]); return; }
+    if (!LIVE_READY || !wallet.account || !wallet.provider || wallet.chainId !== MAINNET.chainId) { setPositions([]); return; }
     setLoading(true); setError('');
     try {
       const [pools, response] = await Promise.all([
-        readLivePools(), fetch(`${MAINNET.quoteUrl.replace(/\/quote$/, '/positions')}?owner=${wallet.account}`, { cache: 'no-store' }),
+        readLivePools(), (LIVE_READY ? fetch(`${MAINNET.quoteUrl.replace(/\/quote$/, '/positions')}?owner=${wallet.account}`, { cache: 'no-store' }) : Promise.reject(new Error(DEPLOYMENT_MESSAGE))),
       ]);
       const directory = await response.json();
       if (!response.ok || directory.chainId !== MAINNET.chainId || directory.owner.toLowerCase() !== wallet.account.toLowerCase()) throw new Error(directory.error || 'Position directory returned an invalid response.');
@@ -183,7 +184,7 @@ export default function PositionsPage() {
       <p className="mt-3 max-w-3xl text-base text-muted">Connect the wallet that owns your position NFT. BELL positions are user-owned PositionManager NFTs; add, in-kind remove and fee collection are sent directly from your wallet.</p>
     </header>
     {!wallet.account ? <p className="border border-line bg-surface p-5 text-sm text-muted">Connect your wallet to read your positions.</p>
-      : wallet.chainId !== MAINNET.chainId ? <p className="border border-warn/30 bg-warn/5 p-5 text-sm text-warn">Switch your wallet to BELL Mainnet (4663) to read positions.</p>
+      : wallet.chainId !== MAINNET.chainId ? <p className="border border-warn/30 bg-warn/5 p-5 text-sm text-warn">Switch your wallet to BELL Mainnet (56) to read positions.</p>
       : <div className="flex items-center justify-between border border-line bg-surface p-4 text-sm text-muted" role="status" aria-live="polite"><span>{loading ? 'Reading wallet positions from Mainnet' : `${positions.length} BELL position${positions.length === 1 ? '' : 's'} found`}</span><Button variant="outline" size="sm" disabled={loading} onClick={() => void refresh()}><RefreshCw className={`h-4 w-4${loading ? ' animate-spin' : ''}`}/> Refresh</Button></div>}
     {loading && positions.length === 0 && wallet.account && wallet.chainId === MAINNET.chainId && <AppLoadingState label="Checking wallet NFTs against live BELL pools" variant="cards" />}
     {loading && positions.length > 0 && <AppLoadingState label="Refreshing wallet positions" variant="inline" />}

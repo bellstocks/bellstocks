@@ -9,17 +9,27 @@ import { TokenPair } from '@/components/ui/TokenLogo';
 import { LogoSelect } from '@/components/ui/LogoSelect';
 import { cn } from '@/lib/format';
 import { makeClients, useWallet } from '@/lib/wallet';
+import { LIVE_READY } from '@/config/network';
 import { MAINNET } from '@/lib/mainnet-live';
 import { availablePoolClasses, createMainnetPool, MAINNET_ASSET_OPTIONS, type CreateStage, type CreateResult } from '@/lib/mainnet-create-flow';
 import { CreateProgressModal } from '@/components/create/CreateProgressModal';
 
 const STEPS = ['Pair', 'Pool class', 'Seed', 'Review & create'] as const;
 const STAGE_LABELS: Record<string, string> = {
-  preflight: 'Mainnet checks', prepared: 'Preflight', wrap: 'Wrap WETH', approve: 'Token approval',
+  preflight: 'Mainnet checks', prepared: 'Preflight', wrap: 'Wrap WBNB', approve: 'Token approval',
   health: 'Fresh market health', create: 'Create and seed', complete: 'Complete',
 };
 const inputCls = 'num h-12 w-full border border-line bg-bg-1 px-4 text-ink outline-none focus:border-ion/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ion';
 const classes = { 0: 'Checked price', 1: 'Market price' } as const;
+const SETUP_PREVIEW = !LIVE_READY;
+// Illustrative symbols only: preview assets never carry transaction addresses or descriptor IDs.
+const SETUP_ASSETS = SETUP_PREVIEW ? [
+  { symbol: 'AAPL', isStock: true },
+  { symbol: 'NVDA', isStock: true },
+  { symbol: 'TSLA', isStock: true },
+  { symbol: 'USDG', isStock: false },
+  { symbol: 'WBNB', isStock: false },
+] : MAINNET_ASSET_OPTIONS;
 
 function decimalsFor(symbol: string) { return symbol === 'USDG' ? 6 : 18; }
 function amountRaw(value: string, symbol: string) {
@@ -56,8 +66,8 @@ export default function CreatePage() {
     const restore = () => { node.style.overflow = ''; };
     animation.finished.then(restore).catch(restore);
   }, [step]);
-  const [stockSymbol, setStockSymbol] = useState('AAPL');
-  const [counterSymbol, setCounterSymbol] = useState('USDG');
+  const [stockSymbol, setStockSymbol] = useState(SETUP_ASSETS.find(asset => asset.isStock)?.symbol ?? '');
+  const [counterSymbol, setCounterSymbol] = useState(SETUP_ASSETS.find(asset => !asset.isStock)?.symbol ?? '');
   const [poolClass, setPoolClass] = useState<0 | 1>(1);
   const [seedStock, setSeedStock] = useState('');
   const [seedCounter, setSeedCounter] = useState('');
@@ -73,13 +83,14 @@ export default function CreatePage() {
   const [gasPrice, setGasPrice] = useState('');
   const [feeLoading, setFeeLoading] = useState(false);
 
-  const stockOptions = MAINNET_ASSET_OPTIONS.filter((asset) => asset.isStock);
-  const counterOptions = MAINNET_ASSET_OPTIONS.filter((asset) => asset.symbol !== stockSymbol);
+  const stockOptions = SETUP_ASSETS.filter((asset) => asset.isStock);
+  const counterOptions = SETUP_ASSETS.filter((asset) => asset.symbol !== stockSymbol);
   const allowedClasses = useMemo(() => {
+    if (SETUP_PREVIEW) return [0, 1];
     try { return availablePoolClasses(stockSymbol, counterSymbol); } catch { return []; }
   }, [stockSymbol, counterSymbol]);
-  const stock = MAINNET_ASSET_OPTIONS.find((asset) => asset.symbol === stockSymbol)!;
-  const counter = MAINNET_ASSET_OPTIONS.find((asset) => asset.symbol === counterSymbol)!;
+  const stock = SETUP_ASSETS.find((asset) => asset.symbol === stockSymbol);
+  const counter = SETUP_ASSETS.find((asset) => asset.symbol === counterSymbol);
   const rawStock = amountRaw(seedStock, stockSymbol);
   const rawCounter = amountRaw(seedCounter, counterSymbol);
   const price = rawStock > 0n ? Number(seedCounter) / Number(seedStock) : 0;
@@ -89,7 +100,7 @@ export default function CreatePage() {
   }, [allowedClasses, poolClass]);
 
   useEffect(() => {
-    if (!wallet.account || !wallet.provider || wallet.wrongChain) { setFeeLabel('Connect to Robinhood Chain to read'); setGasPrice(''); setFeeLoading(false); return; }
+    if (!LIVE_READY || !wallet.account || !wallet.provider || wallet.wrongChain) { setFeeLabel(SETUP_PREVIEW ? 'Available after deployment' : 'Connect to BNB Smart Chain to read'); setGasPrice(''); setFeeLoading(false); return; }
     let active = true;
     setFeeLoading(true);
     const { publicClient } = makeClients(wallet.provider);
@@ -100,7 +111,7 @@ export default function CreatePage() {
     ]).then(([fee, recipient, gas]) => {
       if (!active) return;
       setFeeLabel(`${formatUnits(fee as bigint, 6)} USDG → ${recipient}`);
-      setGasPrice(`${formatUnits(gas as bigint, 18)} ETH/gas unit`);
+      setGasPrice(`${formatUnits(gas as bigint, 18)} BNB/gas unit`);
     }).catch(() => { if (active) setFeeLabel('Fee read unavailable; create preflight will stop'); })
       .finally(() => { if (active) setFeeLoading(false); });
     return () => { active = false; };
@@ -114,8 +125,9 @@ export default function CreatePage() {
   ];
 
   const startCreate = async () => {
+    if (!LIVE_READY || !stepOk.slice(0, 3).every(Boolean)) return;
     if (!wallet.provider || !wallet.account) { await wallet.connect(); return; }
-    if (wallet.wrongChain) { await wallet.switchChain(4663); return; }
+    if (wallet.wrongChain) { await wallet.switchChain(56); return; }
     if (!stepOk[3]) return;
     setBusy(true); setError(''); setStage(null); setHistory([]); setResult(null); setShowModal(true);
     try {
@@ -137,7 +149,7 @@ export default function CreatePage() {
 
   return <div className="app-content-frame">
     <header>
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-ion">Create · Robinhood Chain Mainnet</p>
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-ion">Create · BNB Smart Chain Mainnet</p>
       <h1 className="mt-3 font-display text-[36px] font-bold leading-[1.06] tracking-[-0.04em] text-ink sm:text-[48px]">Create and seed a pool anytime.</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">Choose whether the pool uses external price protection when references are healthy or runs as an AMM at all times. Both classes are fixed at creation and use onchain flow limits.</p>
     </header>
@@ -147,7 +159,7 @@ export default function CreatePage() {
     <div className="app-create-steps__scroll mt-8">
       <ol className="app-create-steps flex gap-2" aria-label="Pool creation steps">
         {STEPS.map((label, index) => <li key={label} className="flex items-center gap-2" data-state={index < step ? "done" : index === step ? "current" : "todo"}>
-          <button type="button" disabled={index > step || busy} onClick={() => goStep(index)} aria-current={index === step ? 'step' : undefined} className={cn('min-h-10 whitespace-nowrap border px-3 font-mono text-[10px] uppercase tracking-[0.08em]', index === step ? 'border-ion/60 bg-ion/10 text-ion' : index < step ? 'border-line text-ink' : 'border-line text-dim opacity-60')}>
+          <button type="button" disabled={!stepOk.slice(0, index).every(Boolean) || busy} onClick={() => goStep(index)} aria-current={index === step ? 'step' : undefined} className={cn('min-h-10 whitespace-nowrap border px-3 font-mono text-[10px] uppercase tracking-[0.08em]', index === step ? 'border-ion/60 bg-ion/10 text-ion' : stepOk.slice(0, index).every(Boolean) ? 'border-line text-ink' : 'border-line text-dim opacity-60')}>
             {index < step ? <Check className="mr-1 inline h-3 w-3" aria-hidden="true"/> : null}{label}
           </button>{index < STEPS.length - 1 && <span className="app-create-steps__link" aria-hidden="true"/>}
         </li>)}
@@ -161,10 +173,10 @@ export default function CreatePage() {
       {step === 0 && <div className="space-y-6">
         <div className="flex items-center gap-4 border-b border-line pb-5"><TokenPair symbols={[stockSymbol, counterSymbol]} size={32}/><div><p className="font-mono text-[10px] uppercase text-dim">Selected pair</p><p className="mt-1 text-lg text-ink">{stockSymbol} / {counterSymbol}</p></div></div>
         <div className="grid gap-5 sm:grid-cols-2">
-          <div><span id="stock-token-label" className="text-[10px] uppercase tracking-[0.14em] text-dim">Stock token</span><LogoSelect id="stock-token" labelId="stock-token-label" value={stockSymbol} className="mt-2" options={stockOptions.map((asset) => ({ value: asset.symbol, label: asset.symbol, detail: 'ADMITTED STOCK', symbols: [asset.symbol] }))} onChange={(symbol) => { setStockSymbol(symbol); if (symbol === counterSymbol) setCounterSymbol(symbol === 'AAPL' ? 'USDG' : 'AAPL'); }}/></div>
-          <div><span id="counterasset-label" className="text-[10px] uppercase tracking-[0.14em] text-dim">Counterasset</span><LogoSelect id="counterasset" labelId="counterasset-label" value={counterSymbol} className="mt-2" options={counterOptions.map((asset) => ({ value: asset.symbol, label: asset.symbol, detail: asset.isStock ? 'ADMITTED STOCK' : 'ADMITTED COUNTERASSET', symbols: [asset.symbol] }))} onChange={setCounterSymbol}/></div>
+          <div><span id="stock-token-label" className="text-[10px] uppercase tracking-[0.14em] text-dim">Stock token</span><LogoSelect id="stock-token" labelId="stock-token-label" value={stockSymbol} className="mt-2" options={stockOptions.map((asset) => ({ value: asset.symbol, label: asset.symbol, detail: SETUP_PREVIEW ? 'PREVIEW STOCK' : 'ADMITTED STOCK', symbols: [asset.symbol] }))} onChange={(symbol) => { setStockSymbol(symbol); if (symbol === counterSymbol) setCounterSymbol(SETUP_ASSETS.find(asset => asset.symbol !== symbol && !asset.isStock)?.symbol ?? SETUP_ASSETS.find(asset => asset.symbol !== symbol)?.symbol ?? ''); }}/></div>
+          <div><span id="counterasset-label" className="text-[10px] uppercase tracking-[0.14em] text-dim">Counterasset</span><LogoSelect id="counterasset" labelId="counterasset-label" value={counterSymbol} className="mt-2" options={counterOptions.map((asset) => ({ value: asset.symbol, label: asset.symbol, detail: SETUP_PREVIEW ? 'PREVIEW ASSET' : asset.isStock ? 'ADMITTED STOCK' : 'ADMITTED COUNTERASSET', symbols: [asset.symbol] }))} onChange={setCounterSymbol}/></div>
         </div>
-        <div className="border border-line bg-bg-1 p-4"><p className="font-mono text-[10px] uppercase text-muted">Live asset set</p><p className="mt-2 text-sm text-ink">{MAINNET_ASSET_OPTIONS.map((asset) => asset.symbol).join(' · ')}</p><p className="mt-2 text-xs text-dim">Token addresses and descriptor IDs are rechecked against the Mainnet AssetRegistry before any approval.</p></div>
+        <div className="border border-line bg-bg-1 p-4"><p className="font-mono text-[10px] uppercase text-muted">{SETUP_PREVIEW ? 'Setup preview' : 'Live asset set'}</p><p className="mt-2 text-sm text-ink">{MAINNET_ASSET_OPTIONS.map((asset) => asset.symbol).join(' · ')}</p><p className="mt-2 text-xs text-dim">{SETUP_PREVIEW ? 'Explore the setup with illustrative assets. No wallet transactions are sent.' : 'Token addresses and descriptor IDs are rechecked against the Mainnet AssetRegistry before any approval.'}</p></div>
       </div>}
 
       {step === 1 && <div className="space-y-5">
@@ -190,25 +202,25 @@ export default function CreatePage() {
           <label className="text-[10px] uppercase tracking-[0.14em] text-dim">{stockSymbol} maximum seed<input inputMode="decimal" className={`${inputCls} mt-2`} value={seedStock} onChange={(event) => setSeedStock(event.target.value.replace(/[^0-9.]/g, ''))}/><span className="mt-1 block text-xs text-dim">{amountRaw(seedStock, stockSymbol).toString()} base units</span></label>
           <label className="text-[10px] uppercase tracking-[0.14em] text-dim">{counterSymbol} maximum seed<input inputMode="decimal" className={`${inputCls} mt-2`} value={seedCounter} onChange={(event) => setSeedCounter(event.target.value.replace(/[^0-9.]/g, ''))}/><span className="mt-1 block text-xs text-dim">{amountRaw(seedCounter, counterSymbol).toString()} base units</span></label>
         </div>
-        <div className="grid gap-4 border border-line bg-bg-1 p-4 sm:grid-cols-3"><Metric label="Seed ratio" value={`${price > 0 ? price.toLocaleString('en-US', { maximumFractionDigits: 8 }) : '—'} ${counterSymbol} / ${stockSymbol}`} note={poolClass === 0 ? 'Opening price follows the live external price' : 'Used as the pool opening price'}/><Metric label="Factory service fee" value={feeLabel} note="Live factory getter; seed is charged separately" loading={feeLoading}/><Metric label="Current gas quote" value={gasPrice || 'Read from wallet RPC during preflight'} note="Final create gas is estimated after simulation" loading={feeLoading}/></div>
-        {counterSymbol === 'WETH' && <label className="flex items-start gap-3 border border-line p-4 text-sm text-muted"><input type="checkbox" checked={wrapWeth} onChange={(event) => setWrapWeth(event.target.checked)} className="mt-1 accent-ion"/>If my WETH balance is short, allow the app to ask my wallet to wrap only the exact ETH shortfall into WETH. Gas is additional.</label>}
+        <div className="grid gap-4 border border-line bg-bg-1 p-4 sm:grid-cols-3"><Metric label="Seed ratio" value={`${price > 0 ? price.toLocaleString('en-US', { maximumFractionDigits: 8 }) : '—'} ${counterSymbol} / ${stockSymbol}`} note={poolClass === 0 ? 'Opening price follows the live external price' : 'Used as the pool opening price'}/><Metric label="Factory service fee" value={feeLabel} note="Live factory getter; seed is charged separately" loading={feeLoading}/><Metric label="Current gas quote" value={SETUP_PREVIEW ? 'Available after deployment' : gasPrice || 'Read from wallet RPC during preflight'} note="Final create gas is estimated after simulation" loading={feeLoading}/></div>
+        {counterSymbol === 'WBNB' && <label className="flex items-start gap-3 border border-line p-4 text-sm text-muted"><input type="checkbox" checked={wrapWeth} onChange={(event) => setWrapWeth(event.target.checked)} className="mt-1 accent-ion"/>If my WBNB balance is short, allow the app to ask my wallet to wrap only the exact BNB shortfall into WBNB. Gas is additional.</label>}
         <p className="border border-line p-4 text-xs leading-relaxed text-dim">The deployed factory profile fixes pool flow caps. They are checked live and cannot be customized in this creation request. Fee and seed approvals are limited to the exact required amounts.</p>
       </div>}
 
       {step === 3 && <div className="space-y-6">
         <h2 className="font-display text-3xl text-ink">Review every wallet transaction.</h2>
         <dl className="divide-y divide-line border-y border-line">
-          <ReviewRow label="Network" value={`Robinhood Chain Mainnet · ${MAINNET.chainId}`}/>
+          <ReviewRow label="Network" value={`BNB Smart Chain Mainnet · ${MAINNET.chainId}`}/>
           <ReviewRow label="Pair" value={`${stockSymbol} / ${counterSymbol}`}/>
           <ReviewRow label="Pool class" value={classes[poolClass]}/>
           <ReviewRow label="Maximum seed" value={`${amountLabel(rawStock, stockSymbol)} ${stockSymbol} + ${amountLabel(rawCounter, counterSymbol)} ${counterSymbol}`}/>
           <ReviewRow label="Service fee" value={feeLabel}/>
           <ReviewRow label="Position recipient" value={wallet.account ?? 'Connect wallet'}/>
           <ReviewRow label="Initial price" value={poolClass === 0 ? 'Live onchain references; checked by factory' : `${price > 0 ? price.toLocaleString('en-US', { maximumFractionDigits: 8 }) : '—'} ${counterSymbol} per ${stockSymbol} from seed ratio`}/>
-          <ReviewRow label="Approval spender" value={MAINNET.factory}/>
+          <ReviewRow label="Approval spender" value={SETUP_PREVIEW ? 'Available after deployment' : MAINNET.factory}/>
         </dl>
         <div className="space-y-3 text-sm text-muted">
-          <p>Depending on balances and allowances, your wallet may ask you to confirm WETH wrapping, exact token approvals, one fresh health update, and the final atomic create-and-seed transaction.</p>
+          <p>{SETUP_PREVIEW ? 'Setup preview complete. Onchain creation becomes available after the BSC deployment is configured.' : 'Depending on balances and allowances, your wallet may ask you to confirm WBNB wrapping, exact token approvals, one fresh health update, and the final atomic create-and-seed transaction.'}</p>
           <label className="flex cursor-pointer items-start gap-3 border border-warn/30 bg-warn/5 p-4"><input type="checkbox" checked={ackRisk} onChange={(event) => setAckRisk(event.target.checked)} className="mt-1 accent-ion"/><span>I understand the pool class is permanent, seed tokens can be lost, the factory service fee is paid separately, and the position NFT will be minted to my connected wallet.</span></label>
         </div>
       </div>}
@@ -218,12 +230,12 @@ export default function CreatePage() {
         <Button variant="ghost" className="w-full sm:w-auto justify-center" onClick={() => goStep(Math.max(0, step - 1))} disabled={step === 0 || busy}><ArrowLeft className="h-4 w-4"/> Back</Button>
         <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
           {step < STEPS.length - 1 && <Button className="w-full sm:w-auto justify-center" onClick={() => goStep(Math.min(STEPS.length - 1, step + 1))} disabled={!stepOk[step] || busy}>Continue <ArrowRight className="h-4 w-4"/></Button>}
-          {step === STEPS.length - 1 && <button type="button" onClick={() => void startCreate()} disabled={busy || !stepOk[3]} className="inline-flex min-h-11 w-full sm:w-auto justify-center items-center gap-2 bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 disabled:opacity-50">{busy ? <><LoaderCircle className="h-4 w-4 animate-spin"/>{stage?.message ?? 'Working…'}</> : wallet.status !== 'connected' ? <><Wallet className="h-4 w-4"/>Connect wallet</> : wallet.wrongChain ? 'Switch to Mainnet' : 'Create and seed pool'}</button>}
+          {step === STEPS.length - 1 && <button type="button" onClick={() => void startCreate()} disabled={SETUP_PREVIEW || busy || !stepOk.slice(0, 3).every(Boolean) || (wallet.status === 'connected' && !wallet.wrongChain && !ackRisk)} className="inline-flex min-h-11 w-full sm:w-auto justify-center items-center gap-2 bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 disabled:opacity-50">{SETUP_PREVIEW ? 'Preview only' : busy ? <><LoaderCircle className="h-4 w-4 animate-spin"/>{stage?.message ?? 'Working…'}</> : wallet.status !== 'connected' ? <><Wallet className="h-4 w-4"/>Connect wallet</> : wallet.wrongChain ? 'Switch to Mainnet' : 'Create and seed pool'}</button>}
         </div>
       </div>
     </section>
 
-    {wallet.wrongChain && <p role="alert" className="mt-4 border border-warn/30 bg-warn/5 p-4 text-sm text-warn">Switch your wallet to Robinhood Chain Mainnet (4663) to continue.</p>}
+    {wallet.wrongChain && <p role="alert" className="mt-4 border border-warn/30 bg-warn/5 p-4 text-sm text-warn">Switch your wallet to BNB Smart Chain Mainnet (56) to continue.</p>}
     {wallet.error && <p role="alert" className="mt-4 text-sm text-down">{wallet.error}</p>}
 
     {/* Compact banner to reopen transaction monitor if closed */}
@@ -265,7 +277,7 @@ export default function CreatePage() {
       onRetry={() => void startCreate()}
     />
 
-    <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-dim"><Lock className="mt-0.5 h-3.5 w-3.5 shrink-0"/>No private key leaves your wallet. The contracts read Chainlink prices directly onchain; approvals and pool creation are public Mainnet transactions that require your wallet confirmation.</p>
+    <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-dim"><Lock className="mt-0.5 h-3.5 w-3.5 shrink-0"/>{SETUP_PREVIEW ? 'Setup preview only. No approvals or pool creation transactions are sent.' : 'No private key leaves your wallet. The contracts read Chainlink prices directly onchain; approvals and pool creation are public Mainnet transactions that require your wallet confirmation.'}</p>
   </div>;
 }
 

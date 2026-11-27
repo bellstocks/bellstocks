@@ -4,9 +4,10 @@ import {
 } from 'viem';
 import { makeClients } from './wallet';
 import { MAINNET, tokenAbi } from './mainnet-live';
-import assetQueue from '../../../evidence/deploy/mainnet-4663-asset-queue.json';
-import deployment from '../../../evidence/deploy/mainnet-4663.json';
-import references from '../../../evidence/deploy/mainnet-4663-reference-adapters.json';
+import { assetQueue, references } from '../config/bsc-assets';
+import { EXPLORER, requireBscDeployment } from '../config/network';
+import deployment from '../../../evidence/deploy/mainnet-56.json';
+
 import abiManifest from '../../../packages/protocol/generated/abi-manifest.json';
 // @ts-expect-error Shared script module is browser-safe and keeps the factory profile math canonical.
 import { resolvePoolConfig, deriveProfileHash, deriveInitialSqrtPrice, deriveSqrtPriceFromAmounts, deriveTickBounds, deriveLiquidityForSeed } from '../../../scripts/deploy/mainnet-pool-config.mjs';
@@ -37,7 +38,7 @@ const deployerAbi = parseAbi(['function initCodeHash((address token0,address tok
 const referenceAbi = parseAbi(['function referencePrice() view returns (uint128)']);
 const seedAbi = parseAbi(['function seedPrincipal() view returns (uint128[2])']);
 const wethAbi = parseAbi(['function deposit() payable']);
-const explorer = 'https://robinhoodchain.blockscout.com';
+const explorer = EXPLORER;
 
 export type CreateSelection = {
   stockSymbol: string;
@@ -77,6 +78,7 @@ export function availablePoolClasses(stockSymbol: string, counterSymbol: string)
 export async function createMainnetPool({ provider, account, selection, onStage }: {
   provider: EIP1193Provider; account: Address; selection: CreateSelection; onStage: (stage: CreateStage) => void;
 }): Promise<CreateResult> {
+  requireBscDeployment();
   const { publicClient: client, walletClient } = makeClients(provider);
   const emit = (key: string, message: string, hash?: `0x${string}`) => publish(onStage, key, message, hash);
   const pair = admittedPair(selection.stockSymbol, selection.counterSymbol);
@@ -87,7 +89,7 @@ export async function createMainnetPool({ provider, account, selection, onStage 
 
   emit('preflight', 'Checking wallet, Mainnet contracts, admitted assets, calendars, and factory profile…');
   const chainId = await client.getChainId();
-  if (chainId !== MAINNET.chainId) throw new Error(`Wallet is on chain ${chainId}; switch to Robinhood Chain Mainnet (${MAINNET.chainId})`);
+  if (chainId !== MAINNET.chainId) throw new Error(`Wallet is on chain ${chainId}; switch to BNB Smart Chain Mainnet (${MAINNET.chainId})`);
   const [block, factoryCode, registryCode, sessionCode, profileHash, serviceFee, feeDecimals, serviceRecipient] = await Promise.all([
     client.getBlock(), client.getBytecode({ address: walletFactory }),
     client.getBytecode({ address: (deployment as any).assetRegistry }), client.getBytecode({ address: MAINNET.sessionRegistry }),
@@ -221,8 +223,8 @@ export async function createMainnetPool({ provider, account, selection, onStage 
   let wrapAmount = 0n;
   if (config.token0.toLowerCase() === MAINNET.weth.toLowerCase() && balance0 < amount0) wrapAmount = amount0 - balance0;
   if (config.token1.toLowerCase() === MAINNET.weth.toLowerCase() && balance1 < amount1) wrapAmount = amount1 - balance1;
-  if (wrapAmount > 0n && !selection.wrapWeth) throw new Error(`Wallet needs ${formatUnits(wrapAmount, 18)} more WETH. Enable the exact ETH-to-WETH wrap option to continue.`);
-  if (wrapAmount > 0n && nativeBalance <= wrapAmount) throw new Error('Wallet ETH balance cannot cover the WETH wrap and transaction gas');
+  if (wrapAmount > 0n && !selection.wrapWeth) throw new Error(`Wallet needs ${formatUnits(wrapAmount, 18)} more WBNB. Enable the exact BNB-to-WBNB wrap option to continue.`);
+  if (wrapAmount > 0n && nativeBalance <= wrapAmount) throw new Error('Wallet BNB balance cannot cover the WBNB wrap and transaction gas');
   for (const [token, required] of tokenNeeds) {
     const actual = balanceByToken.get(token) ?? 0n;
     const isWeth = token === MAINNET.weth.toLowerCase();
@@ -231,7 +233,7 @@ export async function createMainnetPool({ provider, account, selection, onStage 
       throw new Error(`Insufficient ${symbol}: need ${formatUnits(required, token === (deployment as any).feeToken.toLowerCase() ? Number(feeDecimals) : token.toLowerCase() === tokenA.token.toLowerCase() ? Number(decimalsA) : Number(decimalsB))}`);
     }
   }
-  if (nativeBalance === 0n) throw new Error('Wallet has no ETH for Mainnet transaction gas');
+  if (nativeBalance === 0n) throw new Error('Wallet has no BNB for Mainnet transaction gas');
 
   const key = { currency0: config.token0 as Address, currency1: config.token1 as Address, fee: 0x800000, tickSpacing: 60, hooks: `0x${'0'.repeat(40)}` as Address };
   const initCodeHash = await client.readContract({ address: (deployment as any).hookDeployer, abi: deployerAbi, functionName: 'initCodeHash', args: [config.config, key] });
@@ -243,11 +245,11 @@ export async function createMainnetPool({ provider, account, selection, onStage 
   emit('prepared', `Preflight passed. Predicted hook ${mined.hook}; Pool ID ${predictedPoolId}; ticks ${tickLower} to ${tickUpper}; per-trade caps ${config.config.tradeCap.map(String).join(' / ')} base units; rolling caps ${config.config.windowCap.map(String).join(' / ')} base units. Pair ${tokenASymbol}/${tokenBSymbol}.`);
 
   if (wrapAmount > 0n) {
-    emit('wrap', `Confirm wrapping exactly ${formatUnits(wrapAmount, 18)} ETH into WETH…`);
+    emit('wrap', `Confirm wrapping exactly ${formatUnits(wrapAmount, 18)} BNB into WBNB…`);
     const hash = await walletClient.writeContract({ address: MAINNET.weth, abi: wethAbi, functionName: 'deposit', account, value: wrapAmount } as any);
-    emit('wrap', 'Waiting for WETH wrap confirmation…', hash);
+    emit('wrap', 'Waiting for WBNB wrap confirmation…', hash);
     const receipt = await client.waitForTransactionReceipt({ hash });
-    if (receipt.status !== 'success') throw new Error(`WETH wrap reverted: ${explorer}/tx/${hash}`);
+    if (receipt.status !== 'success') throw new Error(`WBNB wrap reverted: ${explorer}/tx/${hash}`);
   }
 
   for (const [token, required] of tokenNeeds) {
@@ -267,7 +269,7 @@ export async function createMainnetPool({ provider, account, selection, onStage 
       ? 'No external price is available right now. The pool will start on its own market price and switch back once the price source returns.'
       : 'The factory will verify the configured external price during pool creation.');
 
-  if (await client.getChainId() !== MAINNET.chainId) throw new Error('Wallet changed away from Robinhood Chain Mainnet; restart pool creation');
+  if (await client.getChainId() !== MAINNET.chainId) throw new Error('Wallet changed away from BNB Smart Chain Mainnet; restart pool creation');
   const currentAccounts = await walletClient.getAddresses();
   if (!currentAccounts.some((address) => address.toLowerCase() === account.toLowerCase())) throw new Error('Connected wallet changed during pool creation; restart the flow');
   const latestBlock = await client.getBlock();
@@ -300,7 +302,7 @@ export async function createMainnetPool({ provider, account, selection, onStage 
     client.getGasPrice(), client.getBalance({ address: account }),
   ]);
   const createCost = gas * gasPrice;
-  if (gasBalance < createCost) throw new Error(`Wallet ETH cannot cover estimated create transaction gas (${formatUnits(createCost, 18)} ETH)`);
+  if (gasBalance < createCost) throw new Error(`Wallet BNB cannot cover estimated create transaction gas (${formatUnits(createCost, 18)} BNB)`);
   emit('create', `Simulation passed. Confirm create-and-seed; factory fee is ${formatUnits(serviceFee, Number(feeDecimals))} USDG plus the seed and gas…`);
   const createHash = await walletClient.writeContract(createSimulation.request as any);
   emit('create', 'Pool transaction submitted; waiting for Mainnet confirmation…', createHash);

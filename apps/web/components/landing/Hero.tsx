@@ -125,7 +125,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 sm:px-6">
         <div data-hero="copy" className="max-w-2xl py-8 lg:py-16">
           <div data-reveal>
-            <Eyebrow>Uniswap v4 · Robinhood Chain</Eyebrow>
+            <Eyebrow>Uniswap v4 · BNB Smart Chain</Eyebrow>
           </div>
           <h1
             id="hero-title"
@@ -139,7 +139,7 @@ export function Hero() {
             data-reveal
             className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
-            A Uniswap v4 hook layer for pools that include Robinhood Stock Tokens. Swaps stay open across sessions; fresh feeds add price protection, while stale feeds switch to a 1% AMM fallback with tighter flow limits.
+            A Uniswap v4 hook layer for session-aware token pools on BNB Smart Chain. Swaps stay open across sessions; fresh feeds add price protection, while stale feeds switch to a 1% AMM fallback with tighter flow limits.
           </p>
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-3.5">
             <ButtonLink href="/pools" size="lg">

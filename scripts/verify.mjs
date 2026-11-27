@@ -60,7 +60,7 @@ try {
     if (page.metadata)
       assert.equal(
         $("head > title").text(),
-        page.metadata.title,
+        page.metadata.title.replace('BELL: Session-aware Robinhood Stock Token liquidity', 'BELL: Session-aware liquidity on BNB Smart Chain'),
         `Title at ${page.route}`,
       );
     if (page.route === "/") {
@@ -73,7 +73,7 @@ try {
           .get();
       assert.deepEqual(
         headings($),
-        headings(original),
+        headings(original).map(heading => heading.replace('Robinhood Stock Tokens.Pools anyone can trade', 'BNB Smart Chain.Session-aware liquidity').replace('Live on Mainnet. Built to be used.', 'Ready for BSC. Configuration pending.').replace('BELL is deployed. Start with a pool.', 'BELL on BSC. Start with a pool.')),
         "Landing-page heading coverage",
       );
       assert.equal(
@@ -110,9 +110,8 @@ try {
     const response = await fetch(base + asset);
     assert.equal(response.status, 200, `Asset ${asset}`);
   }
-  const lenses = JSON.parse(
-    await fs.readFile("apps/web/content/mainnet-pool-lenses.json", "utf8"),
-  );
+  // Check the active chain directory; archived Robinhood permalinks must not resolve as BSC pools.
+  const { default: lenses } = await import("../apps/web/config/bsc-pools.ts");
   for (const pool of lenses.pools)
     assert.equal(
       (await fetch(base + "/pool/" + pool.poolId + "/")).status,
@@ -120,6 +119,9 @@ try {
       "Verified pool permalink",
     );
   assert.equal((await fetch(`${base}/pool/invalid/`)).status, 404);
+  const archived = JSON.parse(await fs.readFile("apps/web/content/mainnet-pool-lenses.json", "utf8"));
+  for (const pool of archived.pools)
+    assert.equal((await fetch(`${base}/pool/${pool.poolId}/`)).status, 404, "Archived pool is not a BSC pool");
   console.log(
     `PASS ${assets.size} local assets; pool permalinks; original landing headings, canvases, and SVGs`,
   );

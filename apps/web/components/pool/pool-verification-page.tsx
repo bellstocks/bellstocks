@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Check, CircleAlert, ExternalLink, RefreshCw } from 'lucide-react';
 import { parseUnits } from 'viem';
-import { KEEPER_URL } from '@/config/mainnet';
+import { KEEPER_URL, EXPLORER, CHAIN_ID } from '@/config/mainnet';
+import { LIVE_READY, DEPLOYMENT_MESSAGE, requireBscDeployment } from '@/config/network';
 import { readLivePools, type LivePool } from '@/lib/mainnet-live';
 import { TokenPair } from '@/components/ui/TokenLogo';
 import { AppLoadingState } from '@/components/app/AppLoadingState';
-import verification from '@/content/mainnet-verification.json';
+import verification from '@/config/bsc-verification';
 import '@/components/proof/proof.css';
 import './pool-verification.css';
 
@@ -45,7 +46,6 @@ type ReceiptResponse = { receipts: PoolReceipt[]; nextCursor: string | null; com
 
 const SESSION = ['Unknown', 'PRE', 'REGULAR', 'POST', 'OVERNIGHT', 'CLOSED'];
 const ERROR_SOURCE = 'https://github.com/belldex/bell/blob/main/contracts/src/';
-const EXPLORER = 'https://robinhoodchain.blockscout.com';
 
 export function PoolVerificationPage({ poolId, lensAddress }: { poolId: string; lensAddress: string | null }) {
   const [pool, setPool] = useState<LivePool | null>(null);
@@ -80,6 +80,7 @@ export function PoolVerificationPage({ poolId, lensAddress }: { poolId: string; 
 
   useEffect(() => {
     let active = true;
+    if (!LIVE_READY) { setReceiptError(DEPLOYMENT_MESSAGE); return; }
     setReceiptBusy(true);
     fetch(`${KEEPER_URL}/pools/${poolId}/receipts?limit=100`, { cache: 'no-store' })
       .then(async (response) => {
@@ -102,6 +103,7 @@ export function PoolVerificationPage({ poolId, lensAddress }: { poolId: string; 
     if (!receiptCursor || receiptBusy) return;
     setReceiptBusy(true);
     try {
+      requireBscDeployment();
       const response = await fetch(`${KEEPER_URL}/pools/${poolId}/receipts?limit=100&cursor=${encodeURIComponent(receiptCursor)}`, { cache: 'no-store' });
       const body = await response.json();
       if (!response.ok) throw new Error(body?.error ?? `Receipt endpoint returned HTTP ${response.status}`);
@@ -128,10 +130,12 @@ export function PoolVerificationPage({ poolId, lensAddress }: { poolId: string; 
     }
     setStatusBusy(true);
     try {
+      requireBscDeployment();
       const query = new URLSearchParams({ zeroForOne: String(zeroForOne), amountIn: rawAmount.toString() });
       const response = await fetch(`${KEEPER_URL}/pools/${poolId}/status?${query}`, { cache: 'no-store' });
       const body = await response.json();
       if (!response.ok) throw new Error(body?.error ?? `Lens status returned HTTP ${response.status}`);
+      if (Number(body.chainId) !== CHAIN_ID) throw new Error('Lens status returned the wrong chain');
       setStatus(body as StatusResponse);
     } catch (cause) {
       setStatusError(cause instanceof Error ? cause.message : 'The live Lens status could not be read.');
@@ -150,7 +154,7 @@ export function PoolVerificationPage({ poolId, lensAddress }: { poolId: string; 
     {pool && <>
       <header className="flex flex-wrap items-end justify-between gap-5 border-b border-line pb-6">
         <div className="flex min-w-0 items-center gap-4"><TokenPair symbols={[pool.legs[0].symbol, pool.legs[1].symbol]} size={44} />
-          <div className="min-w-0"><p className="font-mono text-xs uppercase tracking-[0.14em] text-ion">Public pool verification · Robinhood Chain</p>
+          <div className="min-w-0"><p className="font-mono text-xs uppercase tracking-[0.14em] text-ion">Public pool verification · BNB Smart Chain</p>
             <h1 className="mt-3 font-display text-3xl text-ink sm:text-4xl">{pool.legs[0].symbol} / {pool.legs[1].symbol}</h1>
             <p className="mt-2 break-all font-mono text-xs text-dim">Pool ID {pool.poolId}</p>
           </div>
@@ -178,7 +182,7 @@ export function PoolVerificationPage({ poolId, lensAddress }: { poolId: string; 
           <p className="font-mono text-xs uppercase text-dim">{status.status.allowed ? 'Allowed by BELL policy' : 'Blocked by BELL policy'}</p>
           <p className="mt-2 text-2xl text-ink">{status.status.allowed ? 'PASS' : `Blocked · ${status.status.reason}`}</p>
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3"><div><dt className="font-mono text-[10px] uppercase text-dim">Fee</dt><dd className="mt-1 text-ink">{feePct}{status.status.currentFeePips > 0 && ` · ${status.status.currentFeePips} pips`}</dd></div><div><dt className="font-mono text-[10px] uppercase text-dim">Remaining gross budget</dt><dd className="mt-1 break-all font-mono text-xs text-ink">token0 {status.status.maxIn0}<br/>token1 {status.status.maxIn1}</dd></div><div><dt className="font-mono text-[10px] uppercase text-dim">Next transition</dt><dd className="mt-1 text-ink">{status.status.nextTransition === '0' ? 'Not available' : new Date(Number(status.status.nextTransition) * 1000).toLocaleString()}</dd></div></dl>
-          <p className="mt-3 font-mono text-[10px] text-dim">Read at block {status.blockNumber} · {new Date(status.observedAt).toLocaleString()} · <a className="underline" href={`${EXPLORER}/address/${lensAddress}`} target="_blank" rel="noreferrer">Lens contract <ExternalLink size={11} className="inline" /></a> · <a className="underline" href={`https://sourcify.dev/server/v2/contract/4663/${lensAddress}?fields=all`} target="_blank" rel="noreferrer">Verified source <ExternalLink size={11} className="inline" /></a></p>
+          <p className="mt-3 font-mono text-[10px] text-dim">Read at block {status.blockNumber} · {new Date(status.observedAt).toLocaleString()} · <a className="underline" href={`${EXPLORER}/address/${lensAddress}`} target="_blank" rel="noreferrer">Lens contract <ExternalLink size={11} className="inline" /></a> · <a className="underline" href={`https://sourcify.dev/server/v2/contract/56/${lensAddress}?fields=all`} target="_blank" rel="noreferrer">Verified source <ExternalLink size={11} className="inline" /></a></p>
         </div>}
       </section>
 

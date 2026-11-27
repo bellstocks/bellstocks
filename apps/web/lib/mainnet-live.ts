@@ -5,8 +5,8 @@ import {
 import { makeClients } from './wallet';
 import { getActiveWalletProvider, getInjectedWalletProvider } from './wallet-options';
 import manifest from '../../../packages/protocol/generated/abi-manifest.json';
-import deployment from '../../../evidence/deploy/mainnet-4663.json';
-import verification from '../../../evidence/deploy/mainnet-4663-verification.json';
+import deployment from '../../../evidence/deploy/mainnet-56.json';
+import { PUBLIC_RPC, KEEPER_URL, requireBscDeployment } from '../config/network';
 
 export const MAINNET = {
   chainId: deployment.chainId,
@@ -17,15 +17,15 @@ export const MAINNET = {
   calendarRegistry: deployment.calendarRegistry as Address,
   sessionRegistry: deployment.sessionRegistry as Address,
   positionManager: deployment.positionManager as Address,
-  quoteUrl: 'https://bell-keeper-b.asysyifaq25.workers.dev/quote',
+  quoteUrl: `${KEEPER_URL}/quote`,
   auctionRegistry: typeof (deployment as typeof deployment & { auctionRegistry?: string }).auctionRegistry === 'string'
     ? (deployment as typeof deployment & { auctionRegistry?: string }).auctionRegistry as Address
     : null,
   swapLensRegistry: typeof (deployment as unknown as { swapLensRegistry?: string }).swapLensRegistry === 'string'
     ? (deployment as unknown as { swapLensRegistry: string }).swapLensRegistry as Address
     : null,
-  publicRpc: 'https://rpc.mainnet.chain.robinhood.com',
-  deploymentBlock: BigInt(verification.blocks.verifiedAtBlock),
+  publicRpc: PUBLIC_RPC,
+  deploymentBlock: BigInt(deployment.deploymentBlock),
 } as const;
 
 export const routerAbi = manifest.interfaces.IBellRouter as Abi;
@@ -87,6 +87,7 @@ function orderPools(pools: LivePool[]): LivePool[] {
 }
 
 export async function readLivePools(): Promise<LivePool[]> {
+  requireBscDeployment();
   const url = MAINNET.quoteUrl.replace(/\/quote$/, '/pools');
   try {
     const response = await fetch(url, { cache: 'no-store' });
@@ -153,6 +154,7 @@ export async function readLivePools(): Promise<LivePool[]> {
  * pricing API; the report lives 100 seconds, so ask for it right before sending and never reuse one.
  */
 export async function fetchAntUpdate() {
+  requireBscDeployment();
   const url = MAINNET.quoteUrl.replace(/\/quote$/, '/ant-update');
   const response = await fetch(url, { cache: 'no-store' });
   const body = await response.json().catch(() => ({}));

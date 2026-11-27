@@ -106,12 +106,12 @@ function SwapInner() {
   const requestQuote = async () => {
     if (!pool || !input || !output || rawSpecified <= 0n) throw new Error(`Enter a valid ${exactInput ? 'input' : 'output'} amount`);
     if (pool.lifecycle === 3) { setError('This pool is staged. Refresh its policy state; swaps unlock when the factory activates it.'); return; }
-    if (wrongChain) throw new Error('Switch your wallet to Robinhood Chain Mainnet first');
+    if (wrongChain) throw new Error('Switch your wallet to BNB Smart Chain Mainnet first');
     const anchored = quoteSourceForPhase(pool.policy.phase) === 'anchor';
     const onchainFeed = quoteSourceForPhase(pool.policy.phase) === 'chainlink-feed';
     setBusy(true); setError(''); setMessage(anchored ? 'Simulating against the verified weekend reference and live pool state…' : onchainFeed ? 'Checking fresh Chainlink feed rounds onchain and simulating…' : 'Simulating against the live router…'); setQuote(null); setTxHash(null);
     try {
-      if (!provider || !account) throw new Error('Connect your Robinhood Chain wallet first');
+      if (!provider || !account) throw new Error('Connect your BNB Smart Chain wallet first');
       const { publicClient: connectedClient } = makeClients(provider);
       const updates = await buildUpdates();
       const nonce = await connectedClient.readContract({ address: MAINNET.router, abi: routerAbi, functionName: 'nonces', args: [account] }) as bigint;
@@ -239,7 +239,7 @@ function SwapInner() {
           <div className="border border-line bg-bg-1 p-4"><span className="font-mono text-[10px] uppercase text-dim">{exactInput ? 'Estimated output' : 'Estimated input'}</span><p className="num mt-3 truncate text-xl text-ink">{quote ? displayAmount(exactInput ? quote.amountOut : quote.amountIn, exactInput ? output.decimals : input.decimals) : '—'}</p><p className="mt-2 truncate text-xs text-dim">{exactInput ? output.symbol : input.symbol}</p></div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><label className="font-mono text-[10px] uppercase text-dim">Max slippage</label><div className="flex gap-2">{[[10, '0.1%'], [50, '0.5%'], [100, '1%']].map(([bps, label]) => <button key={bps} type="button" aria-pressed={slippage === bps} onClick={() => { setSlippage(Number(bps)); setQuote(null); }} className={`border px-3 py-2 font-mono text-xs ${slippage === bps ? 'border-ion text-ion' : 'border-line text-muted'}`}>{label}</button>)}</div></div>
-        <div className="mt-5 space-y-2">{status !== 'connected' ? <button type="button" onClick={() => void connect()} className="min-h-11 w-full border border-ion bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 transition-opacity hover:opacity-90">Connect wallet</button> : wrongChain ? <button type="button" onClick={() => void switchChain(4663)} className="min-h-11 w-full border border-warn px-5 font-mono text-xs uppercase tracking-[0.08em] text-warn">Switch to Robinhood Chain</button> : pool.funded === false ? <button type="button" disabled className="min-h-11 w-full border border-line px-5 font-mono text-xs uppercase tracking-[0.08em] text-dim">Pool has no liquidity</button> : needsApproval ? <button type="button" disabled={busy} onClick={() => void approve()} className="min-h-11 w-full border border-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-ion transition-colors hover:bg-ion/10 disabled:opacity-50">{busy ? 'Approving…' : `Approve ${input.symbol}`}</button> : <button type="button" disabled={busy || rawSpecified <= 0n || pool.lifecycle === 3} onClick={() => void requestQuote()} className="min-h-11 w-full border border-ion bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-dim disabled:opacity-100">{pool.lifecycle === 3 ? 'Waiting for verified price' : busy ? 'Working…' : rawSpecified <= 0n ? 'Enter an amount' : quote ? 'Refresh quote' : 'Simulate swap'}</button>}
+        <div className="mt-5 space-y-2">{status !== 'connected' ? <button type="button" onClick={() => void connect()} className="min-h-11 w-full border border-ion bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 transition-opacity hover:opacity-90">Connect wallet</button> : wrongChain ? <button type="button" onClick={() => void switchChain(56)} className="min-h-11 w-full border border-warn px-5 font-mono text-xs uppercase tracking-[0.08em] text-warn">Switch to BNB Smart Chain</button> : pool.funded === false ? <button type="button" disabled className="min-h-11 w-full border border-line px-5 font-mono text-xs uppercase tracking-[0.08em] text-dim">Pool has no liquidity</button> : needsApproval ? <button type="button" disabled={busy} onClick={() => void approve()} className="min-h-11 w-full border border-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-ion transition-colors hover:bg-ion/10 disabled:opacity-50">{busy ? 'Approving…' : `Approve ${input.symbol}`}</button> : <button type="button" disabled={busy || rawSpecified <= 0n || pool.lifecycle === 3} onClick={() => void requestQuote()} className="min-h-11 w-full border border-ion bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-dim disabled:opacity-100">{pool.lifecycle === 3 ? 'Waiting for verified price' : busy ? 'Working…' : rawSpecified <= 0n ? 'Enter an amount' : quote ? 'Refresh quote' : 'Simulate swap'}</button>}
           {quote && !needsApproval && <button type="button" disabled={busy || (balance !== null && balance < quote.maxIn)} onClick={() => void swap()} className="min-h-11 w-full border border-ion bg-ion px-5 font-mono text-xs uppercase tracking-[0.08em] text-bg-0 transition-opacity hover:opacity-90 disabled:opacity-50">Swap on Mainnet</button>}
         </div>
         {needsApproval && (
@@ -274,7 +274,7 @@ function SwapInner() {
         {busy && <p className="mt-4 flex items-center gap-2 text-sm text-muted"><LoaderCircle className="animate-spin" size={16}/>{message}</p>}
         {!busy && message && <p className="mt-4 flex items-center gap-2 text-sm text-ion"><CheckCircle2 size={16}/>{message}</p>}
         {error && <p role="alert" className="mt-4 flex items-start gap-2 border border-down/30 bg-down/5 p-3 text-sm text-down"><AlertTriangle size={16} className="mt-0.5 shrink-0"/>{error}</p>}
-        {txHash && <a className="mt-4 inline-flex items-center gap-2 text-sm text-ion underline" href={`https://robinhoodchain.blockscout.com/tx/${txHash}`} target="_blank" rel="noreferrer">View transaction <ExternalLink size={14}/></a>}
+        {txHash && <a className="mt-4 inline-flex items-center gap-2 text-sm text-ion underline" href={`https://bscscan.com/tx/${txHash}`} target="_blank" rel="noreferrer">View transaction <ExternalLink size={14}/></a>}
 
         {/* Swap Action Progress Modal */}
         <SwapProgressModal
@@ -317,7 +317,7 @@ function SwapInner() {
             <div><dt className="font-mono text-[10px] uppercase text-dim">Hook</dt><dd className="mt-1 break-all font-mono text-xs leading-relaxed text-ink">{pool.hook}</dd></div>
             <div><dt className="font-mono text-[10px] uppercase text-dim">Pool ID</dt><dd className="mt-1 break-all font-mono text-xs leading-relaxed text-ink">{pool.poolId}</dd></div>
           </dl>
-          <a className="mt-4 inline-flex items-center gap-2 text-xs text-ion underline" href={`https://robinhoodchain.blockscout.com/address/${pool.hook}`} target="_blank" rel="noreferrer">Open in explorer <ExternalLink size={13}/></a>
+          <a className="mt-4 inline-flex items-center gap-2 text-xs text-ion underline" href={`https://bscscan.com/address/${pool.hook}`} target="_blank" rel="noreferrer">Open in explorer <ExternalLink size={13}/></a>
         </section>
       </aside>
     </div>}

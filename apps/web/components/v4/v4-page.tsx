@@ -17,7 +17,7 @@ import { WeekClock } from "./week-clock";
 /* /v4. Every claim carries a status from the same small vocabulary, and each status is true on the day it ships.
    Dated facts (first opening, verified count) live in content/build-progress.json so they are easy to update. */
 
-const SHARE_TEXT = `Robinhood Chain has the stock tokens.
+const SHARE_TEXT = `BELL now targets BNB Smart Chain.
 Uniswap has the engine.
 Hyperliquid has the 24/7 price.
 
@@ -27,8 +27,8 @@ bellstocks.tech/v4`;
 
 /* Official marks, as each project publishes them (wordmarks for Robinhood and Uniswap, the mark for Hyperliquid and Elysium). */
 const FITS: { name: string; role: string; text: string; status: Status; logo: { src: string; w: number; h: number; invert?: boolean } }[] = [
-  { name: "Robinhood Chain", role: "The stadium", status: null, logo: { src: "/landing/partners/robinhood.svg", w: 148, h: 29, invert: true }, text: "Stock tokens trade 24/7. Standard pools can’t tell 3 AM Sunday from 10 AM Tuesday." },
-  { name: "Uniswap v4", role: "The engine", status: "LIVE", logo: { src: "/landing/partners/uniswap.svg", w: 112, h: 28, invert: true }, text: "The best AMM engine onchain. BELL is built natively on it, and gives it a clock." },
+  { name: "BNB Smart Chain", role: "The stadium", status: null, logo: { src: "/landing/partners/bnb.svg", w: 148, h: 29, invert: true }, text: "Stock tokens trade 24/7. Standard pools can’t tell 3 AM Sunday from 10 AM Tuesday." },
+  { name: "Uniswap v4", role: "The engine", status: "PLANNED", logo: { src: "/landing/partners/uniswap.svg", w: 112, h: 28, invert: true }, text: "The best AMM engine onchain. BELL is built natively on it, and gives it a clock." },
   { name: "Hyperliquid", role: "The scoreboard", status: null, logo: { src: "/landing/partners/hyperliquid.png", w: 40, h: 40 }, text: "Equity prices that never stop. A 24/7 price still doesn’t protect a spot LP from the weekend." },
   { name: "Elysium", role: "The bridge", status: "BUILDING TOWARD", logo: { src: "/landing/partners/elysium.svg", w: 40, h: 40 }, text: "Kinetiq’s Hyperliquid L2. BELL is deployed on its testnet with test tokens. Its planned HyperCore read access is the price BELL’s auction wants at the open." },
 ];
@@ -43,35 +43,35 @@ const VERSUS: [string, string, string][] = [
 
 
 const FEATURES: { name: string; status: Status; note: string }[] = [
-  { name: "Session-aware fees, flow caps, fail-closed swaps", status: "LIVE", note: "On mainnet" },
-  { name: "Unblockable LP exits", status: "LIVE", note: "Hook mask 0x2CC0 has five flags, none of them for removing liquidity" },
-  { name: "Opening Bell Auction", status: "LIVE", note: `Contracts live and verified. First opening: ${progress.firstOpeningLabel}` },
-  { name: "BellHookV2 and the write-once auction registry", status: "LIVE", note: "Pools created from the current factory get their own auction" },
-  { name: `Source verification of the ${progress.coreContractsVerified} core contracts`, status: "LIVE", note: `Verified on ${progress.verifiedOn}. Pool hooks are next` },
+  { name: "Session-aware fees, flow caps, fail-closed swaps", status: "PLANNED", note: "BSC deployment pending" },
+  { name: "Unblockable LP exits", status: "PLANNED", note: "Hook mask 0x2CC0 has five flags, none of them for removing liquidity" },
+  { name: "Opening Bell Auction", status: "PLANNED", note: "BSC deployment and first opening pending" },
+  { name: "BellHookV2 and the write-once auction registry", status: "PLANNED", note: "Pools created from the current factory get their own auction" },
+  { name: "Source verification of BSC core contracts", status: "PLANNED", note: "BSC verification pending" },
   { name: "Elysium testnet rehearsal", status: "DEPLOYED", note: "The same contracts on Elysium testnet, with test tokens that have no value. Elysium mainnet is not deployed" },
-  { name: "Exit Liveness Proof at /proof", status: "LIVE", note: `Every hook checked from its address. A mainnet withdraw is linked as proof` },
+  { name: "Exit Liveness Proof at /proof", status: "PLANNED", note: "Historical Robinhood evidence; BSC proof pending" },
   { name: "Orders private until the bell (sealed-bid)", status: "PLANNED", note: "v2 auction" },
   { name: "HyperCore reference price", status: "BUILDING TOWARD", note: "Depends on the HyperCore read precompile Elysium plans to add after its mainnet" },
 ];
 
 const RECEIPTS: [string, string | null][] = [
-  ["$BELL buyback", explorerTx("0xae06d09f417ed585532963b33610f682cd1c94fd46973b2c7affab5d19b4880a")],
-  ["$BELL burn (2.9M)", explorerTx("0x72b08574afe1045d5bd6f71e70b28d61f7886225d388ad524e4c2b2b0c365c30")],
-  ["$BELL token", explorerAddress(BELL_TOKEN)],
+  ["$BELL buyback", null],
+  ["$BELL burn (2.9M)", null],
+  ["BSC explorer", "https://bscscan.com"],
   ["$BELL chart", null],
   ["Source code", "https://github.com/belldex/bell"],
   ["All contracts", "/protocol/#contracts"],
   ["Exit liveness proof", "/proof/"],
   ["Elysium testnet rehearsal", "/elysium/"],
-  ["Official X", "https://x.com/BELLdexFi"],
+  ["Official X", "https://x.com/belldexfixyz"],
 ];
 
 const DISCLAIMER =
-  "BELL is an independent protocol. Not affiliated with or endorsed by Robinhood Markets, Inc., Uniswap Labs, Hyperliquid, or Kinetiq. The Opening Bell Auction contracts are deployed; no auction has settled yet. Independent audit in progress. Not financial advice.";
+  "BELL is an independent protocol. Not affiliated with or endorsed by Robinhood Markets, Inc., Uniswap Labs, Hyperliquid, or Kinetiq. BSC contracts and keeper configuration are pending. Independent audit in progress. Not financial advice.";
 
 const NAV = [
   { id: "clock", label: "Clock", desc: "The session BELL is in right now." },
-  { id: "fits", label: "Fits", desc: "Robinhood Chain, Uniswap, Hyperliquid and Elysium." },
+  { id: "fits", label: "Fits", desc: "BNB Smart Chain, Uniswap, Hyperliquid and Elysium." },
   { id: "compare", label: "Compare", desc: "A standard pool next to BELL." },
   { id: "in-v4", label: "In v4", desc: "Every feature with an honest status." },
   { id: "open", label: "The open", desc: "One clearing price at the open." },
@@ -125,7 +125,7 @@ export function V4Page() {
                 <h3>BELL</h3>
               </div>
               <p>Session-aware fees, flow caps, fail-closed swaps, unblockable exits. One fair price at the open.</p>
-              <StatusBadge status="LIVE">LIVE + v4 ROADMAP</StatusBadge>
+              <StatusBadge status="PLANNED">BSC + v4 ROADMAP</StatusBadge>
             </article>
           </div>
         </section>
@@ -189,7 +189,7 @@ export function V4Page() {
 
         <section className="lp-sec v4-sec" id="contracts" aria-labelledby="contracts-title">
           <div className="lp-wrap">
-            <Eyebrow>Live on mainnet today</Eyebrow>
+            <Eyebrow>BSC deployment status</Eyebrow>
             <h2 className="lp-h2 v4-h2" id="contracts-title" data-lp-reveal style={{ ["--i" as string]: 1 }}>
               Every address. <em className="o">Open any of them.</em>
             </h2>
@@ -231,10 +231,10 @@ export function V4Page() {
               </h2>
             </div>
             <article className="v4-progress" data-lp-reveal>
-              <StatusBadge status="LIVE" />
+              <StatusBadge status="PLANNED" />
               <p>
                 Opening Bell Auction {progress.auctionMergedToMain ? "merged to main" : "not merged to main"}
-                {" / "}{progress.coreContractsVerified} core contracts verified on {progress.verifiedOn}
+                 / BSC contract verification pending
               </p>
               <small>Updated {progress.updated} from content/build-progress.json</small>
             </article>

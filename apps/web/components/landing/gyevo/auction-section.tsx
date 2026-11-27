@@ -176,7 +176,7 @@ export function AuctionSection() {
 
         <footer className="lp-auc__bottom">
           <p className="lp-auc__fine" data-lp-reveal>
-            Orders sit in the auction contract while the window is open. A book with only buyers or only sellers settles with no fills and refunds everything; the pool’s AMM price does not move. Contracts are deployed and verified on Robinhood Chain, and every USDG/stock pool created through the current factory gets its own auction.
+            Orders sit in the auction contract while the window is open. A book with only buyers or only sellers settles with no fills and refunds everything; the pool’s AMM price does not move. BSC auctions will be available after the contracts, admitted assets and keeper are configured.
           </p>
           <div className="lp-auc__cta" data-lp-reveal style={{ ["--i" as string]: 1 }}>
             <Link className="lp-btn lp-btn--primary" href="/auction">Open the auction <Arrow /></Link>

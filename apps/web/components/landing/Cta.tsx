@@ -27,7 +27,7 @@ export function Cta() {
           <span className="text-ion-gradient block">Respect the close.</span>
         </h2>
         <p data-stagger className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          Browse sample pools, run the swap flow, and walk through pool creation. Contracts are deployed on Robinhood Testnet (Chain 46630) for rehearsal.
+          Explore the swap and pool creation interface on BNB Smart Chain. Live trading awaits BSC contract and keeper configuration.
         </p>
         <div data-stagger className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
           <ButtonLink href="/pools" size="lg">
@@ -49,7 +49,7 @@ export function Footer() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted">
-          Bourse-Event Liquidity Layer. An independent Uniswap v4 hook protocol for Robinhood Stock Token liquidity on Robinhood Chain.
+          Bourse-Event Liquidity Layer. An independent Uniswap v4 hook protocol for session-aware token liquidity on BNB Smart Chain.
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm">
@@ -67,7 +67,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-4 py-6 text-xs leading-relaxed text-dim sm:px-6">
-          BELL is not affiliated with or endorsed by Robinhood Markets, Inc. The protocol is deployed on Robinhood Chain Mainnet with live pool creation and session-aware fees. Stock Token availability may be restricted by jurisdiction; nothing here is financial advice or a promise of profit. Liquidity provision carries risk, including loss of principal.
+          BELL is not affiliated with or endorsed by Robinhood Markets, Inc. The interface targets BNB Smart Chain Mainnet. Live pool creation awaits BSC deployment and configuration. Stock Token availability may be restricted by jurisdiction; nothing here is financial advice or a promise of profit. Liquidity provision carries risk, including loss of principal.
         </p>
       </div>
     </footer>

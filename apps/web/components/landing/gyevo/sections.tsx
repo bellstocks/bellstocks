@@ -5,8 +5,8 @@ import { Arrow } from "./arrow";
 import { SessionFeeCurve } from "./session-fee-curve";
 import { TokenLogo } from "@/components/ui/TokenLogo";
 
-const ROBINHOOD_MAINNET_CHAIN_ID = 4663;
-const MAINNET_POOL_SNAPSHOT_BLOCK = 102288657;
+const BSC_MAINNET_CHAIN_ID = 56;
+
 
 /* Product sections between the hero and footer. Describes the BELL policy and live Mainnet status. */
 
@@ -151,9 +151,9 @@ export function PathSection() {
 
 /* Routes to the connected product. Every entry point is live on Mainnet. */
 const PRODUCT_PATHS = [
-  { href: "/pools", area: "DIRECTORY", name: "Explore pools", state: "LIVE DIRECTORY", detail: "Inspect each pool's liquidity, settings and onchain trading policy.", action: "Browse directory", icon: ChartNoAxesColumnIncreasing },
+  { href: "/pools", area: "DIRECTORY", name: "Explore pools", state: "BSC DIRECTORY", detail: "Inspect each pool's liquidity, settings and onchain trading policy.", action: "Browse directory", icon: ChartNoAxesColumnIncreasing },
   { href: "/create", area: "POOL SETUP", name: "Create and seed", state: "WALLET APPROVAL", detail: "Choose admitted assets and a pricing mode, set your seed, then review and approve each transaction.", action: "Start a pool", icon: Plus },
-  { href: "/swap", area: "QUOTE AND SWAP", name: "Swap", state: "LIVE ROUTER", detail: "Build exact-input or exact-output quotes with slippage bounds and trade through the live router.", action: "Open swap", icon: ArrowLeftRight },
+  { href: "/swap", area: "QUOTE AND SWAP", name: "Swap", state: "BSC ROUTER", detail: "Build exact-input or exact-output quotes with slippage bounds and trade through the live router.", action: "Open swap", icon: ArrowLeftRight },
   { href: "/positions", area: "LIQUIDITY", name: "Manage positions", state: "WALLET ACCESS", detail: "Find your BELL positions, add or remove liquidity, and collect fees from your wallet.", action: "View positions", icon: BriefcaseBusiness },
 ] as const;
 
@@ -162,7 +162,7 @@ function ProductFlowArt() {
     <figure className="lp-product__flow" data-lp-reveal>
       <div className="lp-product__flow-head">
         <span>HOW A BELL POOL COMES TO LIFE</span>
-        <span>ROBINHOOD CHAIN MAINNET</span>
+        <span>BNB SMART CHAIN MAINNET</span>
       </div>
       <svg viewBox="0 0 860 450" role="img" aria-label="Stock feeds pass through the BELL session and risk hook before reaching a pool that includes a stock token">
         <defs>
@@ -246,11 +246,11 @@ export function ProductPathsSection() {
   return (
     <section className="lp-sec lp-product" id="product" aria-labelledby="product-title">
       <div className="lp-wrap">
-        <Eyebrow>Use the deployed product</Eyebrow>
+        <Eyebrow>Explore the BSC interface</Eyebrow>
         <header className="lp-product__head">
           <div>
-            <h2 className="lp-h2" id="product-title" data-lp-reveal>BELL is deployed. <em className="o">Start with a pool.</em></h2>
-            <p className="lp-lead" data-lp-reveal style={{ ["--i" as string]: 1 }}>Create and seed a stock-token pool from your wallet. BELL checks market data, fees and flow limits before every swap, and your position stays withdrawable at any time.</p>
+            <h2 className="lp-h2" id="product-title" data-lp-reveal>BELL on BSC. <em className="o">Start with a pool.</em></h2>
+            <p className="lp-lead" data-lp-reveal style={{ ["--i" as string]: 1 }}>Once BSC deployment is configured, create and seed a token pool from your wallet. BELL checks market data, fees and flow limits before every swap, and your position stays withdrawable at any time.</p>
           </div>
           <Link className="lp-btn lp-btn--primary" href="/create">Create a pool <Arrow /></Link>
         </header>
@@ -275,9 +275,9 @@ export function ProductPathsSection() {
         </div>
 
         <div className="lp-product__assets" data-lp-reveal>
-          <div><span className="lp-product__asset-label">Admitted stock assets</span><div className="lp-product__tokens">{["AAPL", "NVDA", "TSLA"].map((symbol) => <span key={symbol}><TokenLogo symbol={symbol} size={24} />{symbol}</span>)}</div></div>
-          <div><span className="lp-product__asset-label">Counterassets</span><div className="lp-product__tokens">{["USDG", "WETH", "MEME"].map((symbol) => <span key={symbol}><TokenLogo symbol={symbol} size={24} />{symbol}{symbol === "MEME" && <small>Market price</small>}</span>)}</div></div>
-          <p>MEME is admitted without an external price feed, so pools holding it price from their own market liquidity. Eligibility is verified onchain before you seed.</p>
+          <div><span className="lp-product__asset-label">Illustrative stock assets</span><div className="lp-product__tokens">{["AAPL", "NVDA", "TSLA"].map((symbol) => <span key={symbol}><TokenLogo symbol={symbol} size={24} />{symbol}</span>)}</div></div>
+          <div><span className="lp-product__asset-label">Counterassets</span><div className="lp-product__tokens">{["USDG", "WBNB", "MEME"].map((symbol) => <span key={symbol}><TokenLogo symbol={symbol} size={24} />{symbol}{symbol === "MEME" && <small>Market price</small>}</span>)}</div></div>
+          <p>Asset icons illustrate the interface. BSC token admissions and reference feeds are pending; eligibility must be verified onchain before you seed.</p>
         </div>
       </div>
     </section>
@@ -343,9 +343,9 @@ export function SessionSection() {
   );
 }
 
-/* Live Mainnet status. Every phase below is deployed and running on chain 4663. */
+/* Live Mainnet status. Every phase below is deployed and running on chain 56. */
 type PhaseStatus = "done" | "live";
-const STATUS_LABEL: Record<PhaseStatus, string> = { done: "Verified", live: "Live" };
+const STATUS_LABEL: Record<PhaseStatus, string> = { done: "Pending BSC", live: "Pending BSC" };
 
 const PHASES: readonly { n: string; name: string; status: PhaseStatus; items: readonly string[] }[] = [
   {
@@ -363,8 +363,8 @@ const PHASES: readonly { n: string; name: string; status: PhaseStatus; items: re
     name: "Contract verification",
     status: "done",
     items: [
-      "All 21 deployed addresses read back from chain with matching bytecode",
-      "18 dependency pointers verified directly from the contracts, not from a manifest",
+      "BSC addresses and deployed bytecode must be verified before activation",
+      "BSC dependency pointers await onchain verification",
       "Governance, guardian and treasury are three distinct addresses",
     ],
   },
@@ -373,8 +373,8 @@ const PHASES: readonly { n: string; name: string; status: PhaseStatus; items: re
     name: "Mainnet contracts",
     status: "live",
     items: [
-      "Protocol contracts, price adapters and AAPL, NVDA, TSLA, USDG, WETH and MEME are live on Robinhood Chain 4663",
-      "Pools are created and seeded today; every step is a wallet-confirmed transaction",
+      "BSC protocol contracts, price adapters and admitted tokens await configuration",
+      "Pool creation and seeding are unavailable until BSC configuration is complete",
       "Each pool publishes its liquidity, fee and trading policy onchain",
     ],
   },
@@ -415,12 +415,12 @@ export function RoadmapSection() {
   return (
     <section className="lp-sec lp-road" id="roadmap" aria-labelledby="road-title">
       <div className="lp-wrap">
-        <Eyebrow>Deployed and verifiable</Eyebrow>
+        <Eyebrow>BSC deployment pending</Eyebrow>
         <h2 className="lp-h2" id="road-title" data-lp-reveal style={{ ["--i" as string]: 1 }}>
-          Live on Mainnet. <em className="o">Built to be used.</em>
+          Ready for BSC. <em className="o">Configuration pending.</em>
         </h2>
         <p className="lp-lead" data-lp-reveal style={{ ["--i" as string]: 2 }}>
-          The protocol, price adapters, admitted assets and calendars are deployed on Robinhood Chain ({ROBINHOOD_MAINNET_CHAIN_ID}). Market-price pools trade around the clock on their own liquidity; checked pools follow a live external price and step aside when it is unavailable.
+          The interface targets BNB Smart Chain ({BSC_MAINNET_CHAIN_ID}). Live trading is unavailable until BSC contracts, tokens and the keeper are configured. Market-price pools trade around the clock on their own liquidity; checked pools follow a live external price and step aside when it is unavailable.
         </p>
 
         {/* A dim route marks future milestones; the brighter path and moving square stay scrubbed to scroll. */}
@@ -455,7 +455,7 @@ export function RoadmapSection() {
             </li>
           ))}
         </ol>
-      <p className="lp-road__summary"><span>Current state</span>Mainnet contracts, price adapters, asset descriptors and calendar roots are deployed and verified onchain. Pool creation, swaps and in-kind withdrawals run from your wallet, with every limit enforced by the hook.</p>
+      <p className="lp-road__summary"><span>Current state</span>BSC mainnet is selected. Contract deployment, token admission, keeper configuration and onchain verification are pending; live trading is unavailable.</p>
       </div>
     </section>
   );
@@ -473,22 +473,22 @@ export function FactsSection() {
           </div>
           <div className="lp-facts__stamp">
             <span className="lp-facts__stamp-label">Directory checked</span>
-            <time dateTime="2026-10-31T04:38:00Z"><span>31 Oct 2026</span><strong>04:38 UTC</strong></time>
-            <span className="lp-facts__stamp-note">Worker response · block {MAINNET_POOL_SNAPSHOT_BLOCK}</span>
+            <span>Configuration pending</span>
+            <span className="lp-facts__stamp-note">BSC live data unavailable</span>
           </div>
         </header>
         <dl className="lp-facts__grid" data-lp-reveal>
-          <div className="lp-fact" data-spot><dt>Network</dt><dd>Robinhood Chain Mainnet · {ROBINHOOD_MAINNET_CHAIN_ID}</dd></div>
-          <div className="lp-fact" data-spot><dt>Contracts</dt><dd>Deployed · Mainnet verification evidence published</dd></div>
+          <div className="lp-fact" data-spot><dt>Network</dt><dd>BNB Smart Chain Mainnet · {BSC_MAINNET_CHAIN_ID}</dd></div>
+          <div className="lp-fact" data-spot><dt>Contracts</dt><dd>BSC deployment pending</dd></div>
           <div className="lp-fact" data-spot><dt>Price source</dt><dd>Market price from pool liquidity · optional external price check</dd></div>
           <div className="lp-fact" data-spot><dt>Pool directory</dt><dd>Live onchain events · every pool is listed with its policy</dd></div>
-          <div className="lp-fact" data-spot><dt>Stock assets</dt><dd>AAPL · NVDA · TSLA admitted</dd></div>
-          <div className="lp-fact" data-spot><dt>Counterassets</dt><dd>USDG · WETH · MEME</dd></div>
+          <div className="lp-fact" data-spot><dt>Stock assets</dt><dd>BSC admissions pending</dd></div>
+          <div className="lp-fact" data-spot><dt>Counterassets</dt><dd>BSC admissions pending</dd></div>
           <div className="lp-fact" data-spot><dt>MEME pricing</dt><dd>Own-market liquidity · admitted without an external feed</dd></div>
           <div className="lp-fact" data-spot><dt>Off-hours</dt><dd>Market-price pools keep trading · checked pools step aside</dd></div>
           <div className="lp-fact" data-spot><dt>Trading hours</dt><dd>Pre-market · Regular · After-hours · Overnight</dd></div>
           <div className="lp-fact" data-spot><dt>Your position</dt><dd>Transferable NFT · withdraw in kind at any time</dd></div>
-          <div className="lp-fact" data-spot><dt>Deployment</dt><dd>21 verified addresses · 18 wiring pointers confirmed onchain</dd></div>
+          <div className="lp-fact" data-spot><dt>Deployment</dt><dd>BSC verification pending</dd></div>
           <div className="lp-fact" data-spot><dt>Pool types</dt><dd>Market price · or checked against a live external price</dd></div>
         </dl>
       </div>

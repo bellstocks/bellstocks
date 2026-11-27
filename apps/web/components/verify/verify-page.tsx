@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Check, Clock3, X } from 'lucide-react';
 import { LANDING_SECTIONS, LandingNav } from '@/components/landing/gyevo/landing-nav';
 import { LandingEffects } from '@/components/landing/gyevo/landing-effects';
-import verification from '@/content/mainnet-verification.json';
+import verification from '@/config/bsc-verification';
 import { CONTRACT_GROUPS, EXPLORER } from '@/config/mainnet';
 import '@/components/landing/gyevo/landing.css';
 import '@/components/landing/gyevo/bell-control-room.css';
@@ -53,10 +53,10 @@ export function VerifyPage() {
       <LandingNav appName="BELL" sections={LANDING_SECTIONS} base="/" />
       <main id="main" className="legal__main">
         <header className="legal__head lp-wrap">
-          <p className="lp-eyebrow">Public verification · Robinhood Chain</p>
+          <p className="lp-eyebrow">Public verification · BNB Smart Chain</p>
           <h1 className="legal__title proof__title">Verify a BELL pool. <em>From the chain.</em></h1>
-          <p className="legal__lead">Four checks anyone can repeat from a pool ID, hook address, and Blockscout. This page is a dated snapshot; open each transaction or run the public verifier to read fresh state.</p>
-          <p className="legal__date">Chain {verification.chainId} · block {verification.observedBlock} · observed {new Date(verification.observedAt).toLocaleString('en-US', { timeZone: 'UTC' })} UTC</p>
+          <p className="legal__lead">Four checks anyone can repeat from a pool ID, hook address, and BscScan. This page is a dated snapshot; open each transaction or run the public verifier to read fresh state.</p>
+          <p className="legal__date">BSC deployment and verification pending. Live trading is unavailable.</p>
         </header>
 
         <div className="legal__grid lp-wrap">
@@ -119,10 +119,10 @@ export function VerifyPage() {
 
             <div className="verify__footer">
               <a href="/integrations/verify-bell.ts" target="_blank" rel="noreferrer">Read the verifier source <ArrowUpRight size={14} /></a>
-              <a href="/integrations/bell-verifier.zip">Download runnable verifier bundle <ArrowUpRight size={14} /></a>
+              <a href="/integrations/bell-verifier.zip">Historical Robinhood verifier bundle <ArrowUpRight size={14} /></a>
               <Link href="/integrations/">Open the integration pack <ArrowUpRight size={14} /></Link>
             </div>
-            <p>To run the bundle: unzip it, install Node.js 24, then run <code>npm install</code> and <code>npm run verify:bell</code>. Historical log access may require an RPC with a wider block range.</p>
+            <p>The bundle verifies historical Robinhood deployments, not BSC. To run the historical bundle: unzip it, install Node.js 24, then run <code>npm install</code> and <code>npm run verify:bell</code>. Historical log access may require an RPC with a wider block range.</p>
           </div>
         </div>
       </main>

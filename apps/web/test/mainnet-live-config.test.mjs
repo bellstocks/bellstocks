@@ -5,17 +5,15 @@ import { readFile } from 'node:fs/promises';
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('wallet app resolves every active core address and scan block from current Mainnet evidence', async () => {
-  const [live, positions, manifestText, verificationText] = await Promise.all([
+  const [live, positions, manifestText] = await Promise.all([
     read('../lib/mainnet-live.ts'),
     read('../app/(app)/positions/page.tsx'),
-    read('../../../evidence/deploy/mainnet-4663.json'),
-    read('../../../evidence/deploy/mainnet-4663-verification.json'),
+    read('../../../evidence/deploy/mainnet-56.json'),
   ]);
   const deployment = JSON.parse(manifestText);
-  const verification = JSON.parse(verificationText);
+  assert.equal(deployment.chainId, 56);
 
-  assert.match(live, /import deployment from ['"].*mainnet-4663\.json['"]/);
-  assert.match(live, /import verification from ['"].*mainnet-4663-verification\.json['"]/);
+  assert.match(live, /import deployment from ['"].*mainnet-56\.json['"]/);
   for (const [key, evidenceKey] of [
     ['factory', 'poolFactory'], ['router', 'router'], ['weth', 'weth'],
     ['assetRegistry', 'assetRegistry'], ['calendarRegistry', 'calendarRegistry'],
@@ -24,8 +22,7 @@ test('wallet app resolves every active core address and scan block from current 
     assert.match(live, new RegExp(`${key}:\\s*deployment\\.${evidenceKey}`));
     assert.equal(typeof deployment[evidenceKey], 'string');
   }
-  assert.match(live, /deploymentBlock:\s*BigInt\(verification\.blocks\.verifiedAtBlock\)/);
-  assert.ok(Number.isSafeInteger(verification.blocks.verifiedAtBlock) && verification.blocks.verifiedAtBlock > 0);
+  assert.match(live, /deploymentBlock:\s*BigInt\(deployment\.deploymentBlock\)/);
   assert.match(positions, /const manager = MAINNET\.positionManager/);
 
   for (const staleAddress of [

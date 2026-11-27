@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BELL_TOKEN, explorerAddress } from "@/config/mainnet";
 import { useEffect, useRef } from "react";
 import { Activity, ArrowDown, CalendarClock, CalendarDays, Gauge, MousePointer2, Percent } from "lucide-react";
 import { Arrow } from "./arrow";
@@ -28,7 +29,7 @@ const STACK = [
   { label: "Dynamic LP fees", icon: Percent },
   { label: "Gross-flow limits", icon: Gauge },
   { label: "Bounded closure", icon: CalendarClock },
-  { label: "Robinhood Chain", logo: "/landing/partners/robinhood.svg" },
+  { label: "BNB Smart Chain", logo: "/landing/partners/bnb.svg" },
   { label: "Uniswap v4", logo: "/landing/partners/uniswap.svg" },
   { label: "BELL protocol", brand: true, icon: Activity },
 ];
@@ -299,15 +300,13 @@ export function CoverReveal({ tagline }: Props) {
         <div className="lp-p1">
           <canvas className="lp-globe" ref={globeRef} aria-hidden="true" />
           <div className="lp-cover-heading">
-            <a
-              className="lp-cover-contract"
-              href="https://robinhoodchain.blockscout.com/address/0xc5d6c1d90c8a87a07e2670b99b1556e818803228"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="0xc5d6c1d90c8a87a07e2670b99b1556e818803228"
-            >
-              <code>0xc5d6c1d90c8a87a07e2670b99b1556e818803228</code>
-            </a>
+            {BELL_TOKEN ? (
+                <a className="lp-cover-contract" href={explorerAddress(BELL_TOKEN)} target="_blank" rel="noopener noreferrer" aria-label={`BELL token contract: ${BELL_TOKEN}`}>
+                  <code>{BELL_TOKEN}</code>
+                </a>
+              ) : (
+                <span className="lp-cover-contract">CA will be announced after token launch</span>
+              )}
             <h1 className="lp-words" id="lp-title" aria-label={tagline}>
               <span className="lp-word lp-word--a">
                 {stockWordMatch ? (
@@ -323,7 +322,7 @@ export function CoverReveal({ tagline }: Props) {
             </h1>
           </div>
           <p className="lp-sub">
-            A market for stock tokens on Robinhood Chain. Create a pool, trade it around the clock, and keep your liquidity as a transferable NFT.
+            A market for stock tokens on BNB Smart Chain. Create a pool, trade it around the clock, and keep your liquidity as a transferable NFT.
           </p>
           <p className="lp-hint" aria-hidden="true">
             <span>Scroll to open</span>
@@ -342,7 +341,7 @@ export function CoverReveal({ tagline }: Props) {
               <p className="lp-badge">
                 <CalendarClock aria-hidden="true" />
                 <span>Liquidity for stock tokens</span>
-                <span className="lp-badge__detail">on Robinhood Chain</span>
+                <span className="lp-badge__detail">on BNB Smart Chain</span>
               </p>
               <h2 className="lp-h">
                 {/* Each scroll chapter keeps its headline to two deliberate lines. */}
@@ -472,7 +471,7 @@ export function CoverReveal({ tagline }: Props) {
                 {STACK.map((item) => (
                   <li className="lp-marq__item" key={item.label} data-brand={"brand" in item ? "bell" : "logo" in item ? "external" : "feature"}>
                     {"logo" in item ? (
-                      <span className="lp-marq__logo lp-marq__logo--wordmark" data-logo={item.label === "Robinhood Chain" ? "robinhood" : "uniswap"} role="img" aria-label={item.label} style={{ ["--logo-src" as string]: `url("${item.logo}")` }} />
+                      <span className="lp-marq__logo lp-marq__logo--wordmark" data-logo={item.label === "BNB Smart Chain" ? "bnb" : "uniswap"} role="img" aria-label={item.label} style={{ ["--logo-src" as string]: `url("${item.logo}")` }} />
                     ) : "brand" in item ? (
                       <><LogoMark size={24} className="lp-marq__bell-mark" /><span>{item.label}</span></>
                     ) : (
@@ -485,7 +484,7 @@ export function CoverReveal({ tagline }: Props) {
                 {STACK.map((item) => (
                   <li className="lp-marq__item" key={item.label} data-brand={"brand" in item ? "bell" : "logo" in item ? "external" : "feature"}>
                     {"logo" in item ? (
-                      <span className="lp-marq__logo lp-marq__logo--wordmark" data-logo={item.label === "Robinhood Chain" ? "robinhood" : "uniswap"} role="img" aria-label={item.label} style={{ ["--logo-src" as string]: `url("${item.logo}")` }} />
+                      <span className="lp-marq__logo lp-marq__logo--wordmark" data-logo={item.label === "BNB Smart Chain" ? "bnb" : "uniswap"} role="img" aria-label={item.label} style={{ ["--logo-src" as string]: `url("${item.logo}")` }} />
                     ) : "brand" in item ? (
                       <><LogoMark size={24} className="lp-marq__bell-mark" /><span>{item.label}</span></>
                     ) : (

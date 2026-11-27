@@ -7,8 +7,9 @@ import { readLivePools, type LivePool } from '@/lib/mainnet-live';
 import { AppLoadingState } from '@/components/app/AppLoadingState';
 import { TokenPair } from '@/components/ui/TokenLogo';
 import { Button } from '@/components/ui/primitives';
-import lensMap from '@/content/mainnet-pool-lenses.json';
+import lensMap from '@/config/bsc-pools';
 import { KEEPER_URL } from '@/config/mainnet';
+import { LIVE_READY } from '@/config/network';
 
 const MODE_LABEL = ['Halted', 'Active', 'Closed', 'Recovering', 'Setup'] as const;
 const PHASE_LABEL = ['Unknown', 'Pre-market', 'Regular', 'Post-market', 'Overnight', 'Closed'] as const;
@@ -142,14 +143,14 @@ export default function PoolsPage() {
     </header>
 
     <div className="flex flex-wrap items-center justify-between gap-3 border border-line bg-surface p-4 text-sm text-muted" role="status" aria-live="polite">
-      <span>{loading ? 'Reading the live pool directory' : `${pools.length} live pool${pools.length === 1 ? '' : 's'} on Robinhood Chain`}</span>
+      <span>{loading ? 'Reading the live pool directory' : `${pools.length} live pool${pools.length === 1 ? '' : 's'} on BNB Smart Chain`}</span>
       <Button variant="outline" size="sm" disabled={loading} onClick={() => setRevision((v) => v + 1)}>
         <RefreshCw className={`h-4 w-4${loading ? ' animate-spin' : ''}`} /> Refresh
       </Button>
     </div>
 
     {loading && pools.length === 0 && <AppLoadingState label="Reading the live pool directory" variant="cards" />}
-    {error && <div className="border border-down/40 bg-down/5 p-5 text-sm text-down" role="alert">Could not read live pools: {error}</div>}
+    {LIVE_READY && error && <div className="border border-down/40 bg-down/5 p-5 text-sm text-down" role="alert">Could not read live pools: {error}</div>}
 
     {!loading && !error && pools.length === 0 && <section className="app-pools-empty" aria-labelledby="pools-empty-title">
       <div className="app-pools-empty__copy">
@@ -164,7 +165,7 @@ export default function PoolsPage() {
       <div className="app-pools-empty__source">
         <span>Directory source</span>
         <strong>BELL factory</strong>
-        <span>Robinhood Chain · 4663</span>
+        <span>BNB Smart Chain · 56</span>
         <span className="app-pools-empty__source-state">Live onchain events</span>
       </div>
     </section>}

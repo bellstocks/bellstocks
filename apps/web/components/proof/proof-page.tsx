@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, X } from "lucide-react";
 import { LANDING_SECTIONS, LandingNav } from "@/components/landing/gyevo/landing-nav";
 import { LandingEffects } from "@/components/landing/gyevo/landing-effects";
 import { EXPECTED_BELL_FLAGS, PERMISSION_BITS } from "@/lib/hook-flags";
-import { explorerTx } from "@/config/mainnet";
+import { explorerTx } from "@/config/robinhood-archive";
 import proof from "@/content/exit-proof.json";
 import lp from "@/content/lp-proof.json";
 import { AddressCheck, ExitTable } from "./exit-check";
@@ -50,7 +50,7 @@ export function ProofPage() {
     <div className="lp lp--bell legal proof" data-phase="dark">
       <a className="lp-skip" href="#main">Skip to content</a>
       <LandingNav appName="BELL" sections={LANDING_SECTIONS} base="/" />
-      <main id="main" className="legal__main">
+      <main data-evidence-network="robinhood-archive" id="main" className="legal__main">
         <header className="legal__head lp-wrap">
           <p className="lp-eyebrow">Exit liveness proof</p>
           <h1 className="legal__title proof__title">When can you withdraw from a BELL pool? <em>Always.</em></h1>
