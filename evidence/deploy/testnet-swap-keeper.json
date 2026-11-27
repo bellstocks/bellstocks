@@ -1,0 +1,23 @@
+{
+  "swapTx": "0xf91614005dc4c12d3a775dd0dff535d2e3737b404a880008024ca456a7815ed9",
+  "blockNumber": 144311749,
+  "hook": "0x42708E4001B85fcbd5e6d5e5c9Fe197CFd44aCc0",
+  "poolId": "0xd32bb2cef93c6d9a612f362cfccc20c2549e4bf73887e6bf8cd0fb778413b82b",
+  "zeroForOne": true,
+  "spent": "5",
+  "received": "3",
+  "grossBefore": [
+    "0",
+    "0"
+  ],
+  "previousSwap": null,
+  "grossAfter": [
+    "5",
+    "3"
+  ],
+  "remaining": [
+    "95,97",
+    "0,0"
+  ],
+  "at": "2026-10-28T17:51:18.224Z"
+}

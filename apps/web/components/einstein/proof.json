@@ -1,0 +1,860 @@
+{
+  "schema": 1,
+  "title": "Einstein Hooks v2: first pool, proof package",
+  "chain": {
+    "id": 4663,
+    "name": "Robinhood Chain",
+    "explorer": "https://robinhoodchain.blockscout.com"
+  },
+  "gasBaseline": {
+    "ecdsaOnly": 70433,
+    "hybrid": 323735,
+    "hybridTx": "0x4bb89d316f4799fa0f6bbb606eb37d1f97c2c12aebb2f527f8cdc3779ab059c2",
+    "ecdsaOnlyHow": "pausePool(address) on the production SafetyController 0x7243cf13f0308edd4a0397551042fea3cf9da179, sent by its guardian on a local fork of Robinhood Chain mainnet. A fork transaction has no public hash."
+  },
+  "generatedFrom": [
+    "evidence/deploy/pq-hooks-mainnet.json",
+    "evidence/deploy/pq-hooks-mainnet-calendar-state-*.json"
+  ],
+  "contracts": {
+    "shrincsVerifier": "0x0491db4e64856e94E1aD3c33f49C351530B83107",
+    "hashSigVerifier": "0x0A02a186b905C9905DbA5Bba53882199821F794e",
+    "pqKeyRegistry": "0x190ca8f13e381d1E58211cc821226EF9161d3a57",
+    "hybridAuth": "0xBaab2DaE7fF472964eD0dac40CAB1e0e795009C7",
+    "safetyController": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d",
+    "assetRegistry": "0xb02cD68bCB8D3C624b7E3AfD3a9F48a4C64D9b18",
+    "calendarRegistry": "0x77813F7A761bfa5722DC5ee1a6E5b4B849D49003",
+    "sessionRegistry": "0xC8E425140e0967AA07333946444C8A0611058Ae8",
+    "policyOracle": "0xCeE966D7172Cabde8356be41620c6Cf0086c92df",
+    "modeEvaluator": "0x9DBF787172DFBC4eAa4593768ddFD32F84C45882",
+    "auctionRegistry": "0xE2CE18362eEC0a6f9166348aEbfF06182a183E6a",
+    "auctionFactoryModule": "0xC2f0A0231a62B8BF9d679696ebD5806A76063b9d",
+    "hookDeployer": "0xe95e9A0eb5cc6ef7CF20e80d4bdB51538A79102D",
+    "poolFactory": "0xF6b38e322Ce6d8F9F836921278e13aE55F525569",
+    "swapLensRegistry": "0xdbF6f9299Ed0186C0B4a53F66ca251872aFd1dC5"
+  },
+  "pool": {
+    "hook": "0x745a56cA016502c3e5571070ac64E3Be9EBd2cc0",
+    "poolId": "0x8a96c3e3ef5a1cca5c4db6254b3451b959877c2595fed7b04c124eb9d3bfffef",
+    "positionId": "7",
+    "block": 114372026,
+    "createTx": "0x440c71e431304e72967d55d5bfcd6b6988e4f31726fcc0abfb25409bce465b63",
+    "pair": "NVDA/USDG",
+    "lens": "0x6b983bd596feda2ab9a2ac40c72cffa0b2879435",
+    "lensTx": "0x475e0b4f68dc6d0056bfac18c1449afd19104f57fcfb551f326c450676b5640b"
+  },
+  "claims": [
+    {
+      "id": "P1",
+      "title": "The code is what we say it is",
+      "question": "Is the code what you say it is?",
+      "passes": "Sourcify shows exact_match for every contract and the tagged commit builds to the same bytecode.",
+      "partial": "Sourcify shows match, not exact_match, on all 15 contracts of the stack, because their build embeds no metadata hash. The Lens of the first pool was built with the metadata hash and is an exact match. The pool hook is created from the deployer bytecode and stays a match.",
+      "checks": [
+        {
+          "kind": "sourcify",
+          "label": "shrincsVerifier",
+          "address": "0x0491db4e64856e94E1aD3c33f49C351530B83107"
+        },
+        {
+          "kind": "sourcify",
+          "label": "hashSigVerifier",
+          "address": "0x0A02a186b905C9905DbA5Bba53882199821F794e"
+        },
+        {
+          "kind": "sourcify",
+          "label": "pqKeyRegistry",
+          "address": "0x190ca8f13e381d1E58211cc821226EF9161d3a57"
+        },
+        {
+          "kind": "sourcify",
+          "label": "hybridAuth",
+          "address": "0xBaab2DaE7fF472964eD0dac40CAB1e0e795009C7"
+        },
+        {
+          "kind": "sourcify",
+          "label": "safetyController",
+          "address": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "sourcify",
+          "label": "assetRegistry",
+          "address": "0xb02cD68bCB8D3C624b7E3AfD3a9F48a4C64D9b18"
+        },
+        {
+          "kind": "sourcify",
+          "label": "calendarRegistry",
+          "address": "0x77813F7A761bfa5722DC5ee1a6E5b4B849D49003"
+        },
+        {
+          "kind": "sourcify",
+          "label": "sessionRegistry",
+          "address": "0xC8E425140e0967AA07333946444C8A0611058Ae8"
+        },
+        {
+          "kind": "sourcify",
+          "label": "policyOracle",
+          "address": "0xCeE966D7172Cabde8356be41620c6Cf0086c92df"
+        },
+        {
+          "kind": "sourcify",
+          "label": "modeEvaluator",
+          "address": "0x9DBF787172DFBC4eAa4593768ddFD32F84C45882"
+        },
+        {
+          "kind": "sourcify",
+          "label": "auctionRegistry",
+          "address": "0xE2CE18362eEC0a6f9166348aEbfF06182a183E6a"
+        },
+        {
+          "kind": "sourcify",
+          "label": "auctionFactoryModule",
+          "address": "0xC2f0A0231a62B8BF9d679696ebD5806A76063b9d"
+        },
+        {
+          "kind": "sourcify",
+          "label": "hookDeployer",
+          "address": "0xe95e9A0eb5cc6ef7CF20e80d4bdB51538A79102D"
+        },
+        {
+          "kind": "sourcify",
+          "label": "poolFactory",
+          "address": "0xF6b38e322Ce6d8F9F836921278e13aE55F525569"
+        },
+        {
+          "kind": "sourcify",
+          "label": "swapLensRegistry",
+          "address": "0xdbF6f9299Ed0186C0B4a53F66ca251872aFd1dC5"
+        },
+        {
+          "kind": "sourcify",
+          "label": "BellSwapLens (first pool)",
+          "address": "0x6b983bd596feda2ab9a2ac40c72cffa0b2879435"
+        }
+      ],
+      "result": {
+        "verdict": "PARTIAL",
+        "note": "1 of 16 contracts are an exact match on Sourcify, and the other 15 are a match",
+        "gas": []
+      }
+    },
+    {
+      "id": "P2",
+      "title": "Nothing here can be changed later",
+      "question": "Can you change it later?",
+      "passes": "The EIP-1967 implementation and admin slots are zero, and no function sets the calendar source, controller or fees.",
+      "passNote": "EIP-1967 slots are zero on all 15 deployed contracts and on the first pool hook.",
+      "checks": [
+        {
+          "kind": "storageZero",
+          "label": "shrincsVerifier",
+          "address": "0x0491db4e64856e94E1aD3c33f49C351530B83107",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "hashSigVerifier",
+          "address": "0x0A02a186b905C9905DbA5Bba53882199821F794e",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "pqKeyRegistry",
+          "address": "0x190ca8f13e381d1E58211cc821226EF9161d3a57",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "hybridAuth",
+          "address": "0xBaab2DaE7fF472964eD0dac40CAB1e0e795009C7",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "safetyController",
+          "address": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "assetRegistry",
+          "address": "0xb02cD68bCB8D3C624b7E3AfD3a9F48a4C64D9b18",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "calendarRegistry",
+          "address": "0x77813F7A761bfa5722DC5ee1a6E5b4B849D49003",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "sessionRegistry",
+          "address": "0xC8E425140e0967AA07333946444C8A0611058Ae8",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "policyOracle",
+          "address": "0xCeE966D7172Cabde8356be41620c6Cf0086c92df",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "modeEvaluator",
+          "address": "0x9DBF787172DFBC4eAa4593768ddFD32F84C45882",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "auctionRegistry",
+          "address": "0xE2CE18362eEC0a6f9166348aEbfF06182a183E6a",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "auctionFactoryModule",
+          "address": "0xC2f0A0231a62B8BF9d679696ebD5806A76063b9d",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "hookDeployer",
+          "address": "0xe95e9A0eb5cc6ef7CF20e80d4bdB51538A79102D",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "poolFactory",
+          "address": "0xF6b38e322Ce6d8F9F836921278e13aE55F525569",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "swapLensRegistry",
+          "address": "0xdbF6f9299Ed0186C0B4a53F66ca251872aFd1dC5",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "BellSwapLens (first pool)",
+          "address": "0x6b983bd596feda2ab9a2ac40c72cffa0b2879435",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        },
+        {
+          "kind": "storageZero",
+          "label": "Einstein pool hook",
+          "address": "0x745a56cA016502c3e5571070ac64E3Be9EBd2cc0",
+          "slots": [
+            "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+            "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+          ]
+        }
+      ],
+      "result": {
+        "verdict": "PASS",
+        "note": "EIP-1967 slots are zero on all 15 deployed contracts and on the first pool hook.",
+        "gas": []
+      }
+    },
+    {
+      "id": "P3",
+      "title": "The hook has only the permissions we say",
+      "question": "Which permissions does the hook really have?",
+      "passes": "The hook address low 14 bits are 0x2CC0 and remove-liquidity bits 9, 8 and 0 are off.",
+      "checks": [
+        {
+          "kind": "hookBits",
+          "hook": "0x745a56cA016502c3e5571070ac64E3Be9EBd2cc0"
+        }
+      ],
+      "passNote": "The hook 0x745a56cA016502c3e5571070ac64E3Be9EBd2cc0 has low 14 bits 0x2cc0, and the remove-liquidity bits 9, 8 and 0 are off.",
+      "result": {
+        "verdict": "PASS",
+        "note": "The hook 0x745a56cA016502c3e5571070ac64E3Be9EBd2cc0 has low 14 bits 0x2cc0, and the remove-liquidity bits 9, 8 and 0 are off.",
+        "gas": []
+      }
+    },
+    {
+      "id": "P4",
+      "title": "The pool is real and holds liquidity",
+      "question": "Is the pool real and live?",
+      "passes": "Initialize and seed transactions exist, the pool id matches, the hook is the Einstein hook and liquidity is above zero.",
+      "checks": [
+        {
+          "kind": "txSuccess",
+          "label": "createAndSeed",
+          "tx": "0x440c71e431304e72967d55d5bfcd6b6988e4f31726fcc0abfb25409bce465b63",
+          "to": "0xF6b38e322Ce6d8F9F836921278e13aE55F525569"
+        },
+        {
+          "kind": "callWordMin",
+          "label": "position liquidity",
+          "to": "0x84da249aafa359886c6a2ae1ebdc78a6059b662d",
+          "data": "0x1efeed330000000000000000000000000000000000000000000000000000000000000007",
+          "word": 0,
+          "min": 1
+        }
+      ],
+      "passNote": "Pool created and seeded in one transaction at block 114372026; the 49 USDG service fee was paid, and position 7 holds liquidity.",
+      "result": {
+        "verdict": "PASS",
+        "note": "Pool created and seeded in one transaction at block 114372026; the 49 USDG service fee was paid, and position 7 holds liquidity.",
+        "gas": [
+          {
+            "label": "createAndSeed",
+            "gasUsed": 9092637
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5",
+      "title": "The calendars were signed post-quantum",
+      "question": "Was the calendar really signed post-quantum?",
+      "passes": "Each calendar root went through HybridAuth with ECDSA and SHRINCS, and the signing role's leaf counter moved.",
+      "passNote": "Three governance calls succeeded on SafetyControllerV2, and the GOVERNANCE leaf counter is past 3 (leaves 1 to 3 spent on the calendars; later leaves were spent on a pool resume). Roots are queued by the GOVERNANCE role, not REPORTER.",
+      "checks": [
+        {
+          "kind": "txSuccess",
+          "label": "AAPL calendar root queued",
+          "tx": "0x4db79658537836856024d8a189ef227e027b14c7203f7ca116f4925b8c491351",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "NVDA calendar root queued",
+          "tx": "0x26363ed094c325ac5721f12c5697191069fdbb466e0ad822cc9746e7e552dcc3",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "TSLA calendar root queued",
+          "tx": "0x4eb08e8d739bfea14a43adf35b430daa48ffeb30940c86c7a1048605a53851dd",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "callWordMin",
+          "label": "GOVERNANCE next leaf",
+          "to": "0x190ca8f13e381d1E58211cc821226EF9161d3a57",
+          "data": "0xa657a47e35a7846a2a701fff6f9d61a46ebff5da578c5dcee8bdf361c569f9ea4ee64771",
+          "word": 3,
+          "min": 4
+        },
+        {
+          "kind": "callWord",
+          "label": "GOVERNANCE leaf budget",
+          "to": "0x190ca8f13e381d1E58211cc821226EF9161d3a57",
+          "data": "0xa657a47e35a7846a2a701fff6f9d61a46ebff5da578c5dcee8bdf361c569f9ea4ee64771",
+          "word": 2,
+          "equals": 4096
+        }
+      ],
+      "result": {
+        "verdict": "PASS",
+        "note": "Three governance calls succeeded on SafetyControllerV2, and the GOVERNANCE leaf counter is past 3 (leaves 1 to 3 spent on the calendars; later leaves were spent on a pool resume). Roots are queued by the GOVERNANCE role, not REPORTER.",
+        "gas": [
+          {
+            "label": "AAPL calendar root queued",
+            "gasUsed": 622899
+          },
+          {
+            "label": "NVDA calendar root queued",
+            "gasUsed": 589764
+          },
+          {
+            "label": "TSLA calendar root queued",
+            "gasUsed": 590742
+          }
+        ]
+      }
+    },
+    {
+      "id": "P6",
+      "title": "Session fees apply",
+      "question": "Do the session fees actually apply?",
+      "passes": "One swap per session shows the matching fee in the PoolManager Swap event: 500, 3000 or 5000, and 10000 pips.",
+      "checks": [
+        {
+          "kind": "swapFee",
+          "label": "CLOSED swap",
+          "tx": "0xa62e4bc910740910ba90dc4b6561edbbb03abd6bb49d9cc3455610635b95fbc5",
+          "poolManager": "0x8b26fefa276860592d45114cb30b335dddd87b56",
+          "expectedFee": 10000
+        },
+        {
+          "kind": "swapFee",
+          "label": "OVERNIGHT swap",
+          "tx": "0x665f73809e5f445b5c77001793c5790d12354a24b17c73f53692d83255f64e47",
+          "poolManager": "0x8b26fefa276860592d45114cb30b335dddd87b56",
+          "expectedFee": 5000
+        },
+        {
+          "kind": "swapFee",
+          "label": "PRE swap",
+          "tx": "0xc777a11989dc6d59933440ee81f25f854da2ae3aa9555e13628f95cb2f3b9891",
+          "poolManager": "0x8b26fefa276860592d45114cb30b335dddd87b56",
+          "expectedFee": 3000
+        },
+        {
+          "kind": "swapFee",
+          "label": "REGULAR swap",
+          "tx": "0x8d0b130ef896ba95a79cb591569eadafe903dbeeb87ebfdc133d8a553d3b53db",
+          "poolManager": "0x8b26fefa276860592d45114cb30b335dddd87b56",
+          "expectedFee": 500
+        },
+        {
+          "kind": "swapFee",
+          "label": "POST swap",
+          "tx": "0x9c73bce50356c0b79f9f8a368dbcab95704847b556426c693b24db9fb1381dfe",
+          "poolManager": "0x8b26fefa276860592d45114cb30b335dddd87b56",
+          "expectedFee": 3000
+        }
+      ],
+      "passNote": "A real swap in each session shows the matching fee in the Swap event: CLOSED, OVERNIGHT, PRE, REGULAR, POST.",
+      "result": {
+        "verdict": "PASS",
+        "note": "A real swap in each session shows the matching fee in the Swap event: CLOSED, OVERNIGHT, PRE, REGULAR, POST.",
+        "gas": [
+          {
+            "label": "CLOSED swap",
+            "gasUsed": 976305
+          },
+          {
+            "label": "OVERNIGHT swap",
+            "gasUsed": 926604
+          },
+          {
+            "label": "PRE swap",
+            "gasUsed": 964832
+          },
+          {
+            "label": "REGULAR swap",
+            "gasUsed": 932430
+          },
+          {
+            "label": "POST swap",
+            "gasUsed": 944619
+          }
+        ]
+      }
+    },
+    {
+      "id": "P7",
+      "title": "The auction works with real orders",
+      "question": "Does the auction work with real orders?",
+      "passes": "At least two orders on opposite sides fill at one uniform price.",
+      "checks": [
+        {
+          "kind": "txSuccess",
+          "label": "buy order",
+          "tx": "0x631c54654694b81dbd5b136230b2af0f61481b6637af6db774ed65cba1a09137"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "sell order",
+          "tx": "0xbb0b9ea2b60046dc7eaa624d4220eec8d2d77a44be443fd9f00779c45fdaba23"
+        },
+        {
+          "kind": "callWord",
+          "label": "cycle finalized",
+          "to": "0xE24092Ed409DfE4edA17c80801f989f2c5D4Ac17",
+          "data": "0xd230bf040000000000000000000000000000000000000000000000000000000000000003",
+          "word": 5,
+          "equals": 1
+        },
+        {
+          "kind": "callWordMin",
+          "label": "matched base",
+          "to": "0xE24092Ed409DfE4edA17c80801f989f2c5D4Ac17",
+          "data": "0xd230bf040000000000000000000000000000000000000000000000000000000000000003",
+          "word": 4,
+          "min": 1
+        }
+      ],
+      "passNote": "Cycle 3: a buy order and a sell order from two different wallets were submitted inside the order window, and the cycle finalized at one clearing price (12257190952175550464 in X96) with 120000000000000 base units matched.",
+      "result": {
+        "verdict": "PASS",
+        "note": "Cycle 3: a buy order and a sell order from two different wallets were submitted inside the order window, and the cycle finalized at one clearing price (12257190952175550464 in X96) with 120000000000000 base units matched.",
+        "gas": [
+          {
+            "label": "buy order",
+            "gasUsed": 203326
+          },
+          {
+            "label": "sell order",
+            "gasUsed": 228731
+          }
+        ]
+      }
+    },
+    {
+      "id": "P8",
+      "title": "You can always get out",
+      "question": "Can I always get out?",
+      "passes": "Remove-liquidity succeeds during CLOSED and while paused, with no post-quantum signature.",
+      "checks": [
+        {
+          "kind": "txSuccess",
+          "label": "pool paused with both signatures",
+          "tx": "0x4bb89d316f4799fa0f6bbb606eb37d1f97c2c12aebb2f527f8cdc3779ab059c2",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "remove liquidity during CLOSED",
+          "tx": "0x84e4fd2831689eb0caac3d720da2605dc522bd36fef95c280efc103f70524bc2",
+          "to": "0x84da249aafa359886c6a2ae1ebdc78a6059b662d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "remove liquidity while paused",
+          "tx": "0xc8c753c04ab12464fc7d21179f7361befb1f1a18d6fab81484f2224bae7bf57d",
+          "to": "0x84da249aafa359886c6a2ae1ebdc78a6059b662d"
+        }
+      ],
+      "passNote": "The LP removed part of the position through the PositionManager both during CLOSED and while the pool was paused with both signatures. Neither exit called the hook or needed a post-quantum signature.",
+      "result": {
+        "verdict": "PASS",
+        "note": "The LP removed part of the position through the PositionManager both during CLOSED and while the pool was paused with both signatures. Neither exit called the hook or needed a post-quantum signature.",
+        "gas": [
+          {
+            "label": "pool paused with both signatures",
+            "gasUsed": 323735
+          },
+          {
+            "label": "remove liquidity during CLOSED",
+            "gasUsed": 201277
+          },
+          {
+            "label": "remove liquidity while paused",
+            "gasUsed": 184177
+          }
+        ]
+      }
+    },
+    {
+      "id": "P9",
+      "title": "What fails, fails safely",
+      "question": "What fails, and does it fail safely?",
+      "passes": "Each negative test reverts on mainnet with the named error.",
+      "checks": [
+        {
+          "kind": "revertReason",
+          "label": "N1",
+          "tx": "0x9d4daa92e5091f9c26e283dbbc837308d97017d157bb15d5c8bcd52137f5ea8c",
+          "selector": "0x7fd2fae9",
+          "error": "InvalidPQSignature"
+        },
+        {
+          "kind": "revertReason",
+          "label": "N2",
+          "tx": "0xcf75e672fa62da1f9901e0a55d1fcd5c0579f9cb037b5b60de24664f08d8187b",
+          "selector": "0x7fd2fae9",
+          "error": "InvalidPQSignature"
+        },
+        {
+          "kind": "revertReason",
+          "label": "N3",
+          "tx": "0x5aecdd5299b893928ef3204ebb45bc94f3dcfb1eb7e76b9585b4a853c176998f",
+          "selector": "0x0c0f81b3",
+          "error": "LeafOutOfOrder"
+        },
+        {
+          "kind": "revertReason",
+          "label": "N4",
+          "tx": "0x52b0da8ca84b26c2b31d1935f7cc0da0d692ad01c7f47afa00ee487b51d8160d",
+          "selector": "0x7fd2fae9",
+          "error": "InvalidPQSignature"
+        },
+        {
+          "kind": "revertReason",
+          "label": "N5",
+          "tx": "0x1906cd4a73e21a038b5f0960bfcdebb41bf643686ed7989ff3cebfab19a5c8e3",
+          "selector": "0xecb1f63f",
+          "error": "TradeCapExceeded"
+        },
+        {
+          "kind": "revertReason",
+          "label": "N6",
+          "tx": "0x27c3d74a4a2409d940da4d5b5784f627d6407cceedb262b6a4f82378a29935c5",
+          "selector": "0xb37f7006",
+          "error": "AuctionActive"
+        },
+        {
+          "kind": "revertReason",
+          "label": "N7",
+          "tx": "0xd7241ddb0c63eaf717456af14b6551929ce1e003d6171f8aab866d23c1a29ae1",
+          "selector": "0x8b60127a",
+          "error": "PolicyBlocked"
+        }
+      ],
+      "passNote": "Every negative test reverted on mainnet with the named error.",
+      "result": {
+        "verdict": "PASS",
+        "note": "Every negative test reverted on mainnet with the named error.",
+        "gas": []
+      }
+    },
+    {
+      "id": "P10",
+      "title": "What post-quantum verification costs",
+      "question": "What does PQ verification cost?",
+      "passes": "Gas for the calendar submit transaction, compared with an ECDSA-only submit.",
+      "checks": [
+        {
+          "kind": "txSuccess",
+          "label": "AAPL hybrid-signed governance queue",
+          "tx": "0x4db79658537836856024d8a189ef227e027b14c7203f7ca116f4925b8c491351",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "NVDA hybrid-signed governance queue",
+          "tx": "0x26363ed094c325ac5721f12c5697191069fdbb466e0ad822cc9746e7e552dcc3",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "TSLA hybrid-signed governance queue",
+          "tx": "0x4eb08e8d739bfea14a43adf35b430daa48ffeb30940c86c7a1048605a53851dd",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        },
+        {
+          "kind": "txSuccess",
+          "label": "hybrid-signed pause (GUARDIAN)",
+          "tx": "0x4bb89d316f4799fa0f6bbb606eb37d1f97c2c12aebb2f527f8cdc3779ab059c2",
+          "to": "0x5518541aA2D4b45531d7a2506FA81FFdFb4d505d"
+        }
+      ],
+      "passNote": "The same pause costs 323,735 gas with both signatures on mainnet and 70,433 gas with ECDSA only on a fork of mainnet, about 4.6 times more.",
+      "result": {
+        "verdict": "PASS",
+        "note": "The same pause costs 323,735 gas with both signatures on mainnet and 70,433 gas with ECDSA only on a fork of mainnet, about 4.6 times more.",
+        "gas": [
+          {
+            "label": "AAPL hybrid-signed governance queue",
+            "gasUsed": 622899
+          },
+          {
+            "label": "NVDA hybrid-signed governance queue",
+            "gasUsed": 589764
+          },
+          {
+            "label": "TSLA hybrid-signed governance queue",
+            "gasUsed": 590742
+          },
+          {
+            "label": "hybrid-signed pause (GUARDIAN)",
+            "gasUsed": 323735
+          }
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "title": "Anyone can check all of this",
+      "question": "Can I check all of this myself?",
+      "passes": "verify-einstein-pool prints PASS for P2 to P9 from a clean clone against a public RPC.",
+      "pending": "P11 passes when P2 to P9 all pass from a clean clone against a public RPC. They do not all pass yet.",
+      "checks": [],
+      "passNote": "The script ran from a fresh shallow clone of the public repo against a mainnet RPC on 27 November 2026, at commit 0437672, with only viem installed: 16 PASS, 1 PARTIAL (P1, the Sourcify exact match the owner chose to leave), 1 PENDING (this claim, before this change), 0 FAIL. P2 to P9 all print PASS, which is what this claim asks for.",
+      "result": {
+        "verdict": "PASS",
+        "note": "The script ran from a fresh shallow clone of the public repo against a mainnet RPC on 27 November 2026, at commit 0437672, with only viem installed: 16 PASS, 1 PARTIAL (P1, the Sourcify exact match the owner chose to leave), 1 PENDING (this claim, before this change), 0 FAIL. P2 to P9 all print PASS, which is what this claim asks for.",
+        "gas": []
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "id": "N1",
+      "attempt": "Calendar root signed with ECDSA only",
+      "mustRevertWith": "InvalidPQSignature",
+      "mainnetTx": "0x9d4daa92e5091f9c26e283dbbc837308d97017d157bb15d5c8bcd52137f5ea8c",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 115434030 with InvalidPQSignature.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N1",
+        "tx": "0x9d4daa92e5091f9c26e283dbbc837308d97017d157bb15d5c8bcd52137f5ea8c",
+        "selector": "0x7fd2fae9",
+        "error": "InvalidPQSignature"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N1: reverted, InvalidPQSignature selector found in the revert data"
+      }
+    },
+    {
+      "id": "N2",
+      "attempt": "Valid ECDSA with a SHRINCS signature from the wrong key",
+      "mustRevertWith": "InvalidPQSignature",
+      "mainnetTx": "0xcf75e672fa62da1f9901e0a55d1fcd5c0579f9cb037b5b60de24664f08d8187b",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 115434075 with InvalidPQSignature.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N2",
+        "tx": "0xcf75e672fa62da1f9901e0a55d1fcd5c0579f9cb037b5b60de24664f08d8187b",
+        "selector": "0x7fd2fae9",
+        "error": "InvalidPQSignature"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N2: reverted, InvalidPQSignature selector found in the revert data"
+      }
+    },
+    {
+      "id": "N3",
+      "attempt": "Reuse a SHRINCS leaf that was already spent",
+      "mustRevertWith": "LeafOutOfOrder",
+      "mainnetTx": "0x5aecdd5299b893928ef3204ebb45bc94f3dcfb1eb7e76b9585b4a853c176998f",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 115434125 with LeafOutOfOrder.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N3",
+        "tx": "0x5aecdd5299b893928ef3204ebb45bc94f3dcfb1eb7e76b9585b4a853c176998f",
+        "selector": "0x0c0f81b3",
+        "error": "LeafOutOfOrder"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N3: reverted, LeafOutOfOrder selector found in the revert data"
+      }
+    },
+    {
+      "id": "N4",
+      "attempt": "Pause through SafetyControllerV2 with ECDSA only",
+      "mustRevertWith": "InvalidPQSignature",
+      "mainnetTx": "0x52b0da8ca84b26c2b31d1935f7cc0da0d692ad01c7f47afa00ee487b51d8160d",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 115434151 with InvalidPQSignature.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N4",
+        "tx": "0x52b0da8ca84b26c2b31d1935f7cc0da0d692ad01c7f47afa00ee487b51d8160d",
+        "selector": "0x7fd2fae9",
+        "error": "InvalidPQSignature"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N4: reverted, InvalidPQSignature selector found in the revert data"
+      }
+    },
+    {
+      "id": "N5",
+      "attempt": "Swap above the per-trade cap",
+      "mustRevertWith": "TradeCapExceeded",
+      "mainnetTx": "0x1906cd4a73e21a038b5f0960bfcdebb41bf643686ed7989ff3cebfab19a5c8e3",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 114373334 with TradeCapExceeded.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N5",
+        "tx": "0x1906cd4a73e21a038b5f0960bfcdebb41bf643686ed7989ff3cebfab19a5c8e3",
+        "selector": "0xecb1f63f",
+        "error": "TradeCapExceeded"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N5: reverted, TradeCapExceeded selector found in the revert data"
+      }
+    },
+    {
+      "id": "N6",
+      "attempt": "Ordinary swap during the auction window",
+      "mustRevertWith": "AuctionActive",
+      "mainnetTx": "0x27c3d74a4a2409d940da4d5b5784f627d6407cceedb262b6a4f82378a29935c5",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 123874976 with AuctionActive.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N6",
+        "tx": "0x27c3d74a4a2409d940da4d5b5784f627d6407cceedb262b6a4f82378a29935c5",
+        "selector": "0xb37f7006",
+        "error": "AuctionActive"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N6: reverted, AuctionActive selector found in the revert data"
+      }
+    },
+    {
+      "id": "N7",
+      "attempt": "Swap with no valid session for the timestamp",
+      "mustRevertWith": "PolicyBlocked",
+      "mainnetTx": "0xd7241ddb0c63eaf717456af14b6551929ce1e003d6171f8aab866d23c1a29ae1",
+      "status": "PROVEN",
+      "note": "Reverted on mainnet in block 115434947 with PolicyBlocked.",
+      "check": {
+        "kind": "revertReason",
+        "label": "N7",
+        "tx": "0xd7241ddb0c63eaf717456af14b6551929ce1e003d6171f8aab866d23c1a29ae1",
+        "selector": "0x8b60127a",
+        "error": "PolicyBlocked"
+      },
+      "result": {
+        "verdict": "PASS",
+        "note": "N7: reverted, PolicyBlocked selector found in the revert data"
+      }
+    }
+  ],
+  "honestLimits": [
+    "Wallets still sign with ECDSA. Only BELL's own governance and reporting calls use the post-quantum layer.",
+    "No independent cryptographic review has been done.",
+    "A pause and a resume were exercised on mainnet: one GUARDIAN leaf and one GOVERNANCE leaf were spent, and the pool trades again.",
+    "Only one pool uses the Einstein hook, and it is seeded with about 1 USD.",
+    "The five post-quantum contracts are a Sourcify match, not an exact match."
+  ],
+  "lastRun": "2026-11-27T01:26:32.462Z"
+}

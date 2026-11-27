@@ -1,0 +1,39 @@
+{
+  "name": "@bell/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./amounts": "./src/amounts.mjs",
+    "./ports": "./src/ports.mjs",
+    "./fee-policy": "./src/fee-policy.mjs",
+    "./flow-budget": "./src/flow-budget.mjs",
+    "./closure-budget": "./src/closure-budget.mjs",
+    "./wide-price": "./src/wide-price.mjs",
+    "./policy-config": "./src/policy-config.mjs",
+    "./seed-budget": "./src/seed-budget.mjs",
+    "./source-manifest": "./src/source-manifest.mjs",
+    "./freshness": "./src/freshness.mjs",
+    "./log-planner": "./src/log-planner.mjs",
+    "./reference-policy": "./src/reference-policy.mjs",
+    "./report-ledger": "./src/report-ledger.mjs",
+    "./price-source": "./src/price-source.mjs",
+    "./source-rights": "./src/source-rights.mjs",
+    "./transactions": "./src/transactions.mjs",
+    "./scheduler": "./src/scheduler.mjs",
+    "./indexing": "./src/indexing.mjs",
+    "./jobs": "./src/jobs.mjs",
+    "./quota": "./src/quota.mjs",
+    "./catchup": "./src/catchup.mjs",
+    "./keeper-tick": "./src/keeper-tick.mjs",
+    "./archive": "./src/archive.mjs",
+    "./backup": "./src/backup.mjs",
+    "./ops-status": "./src/ops-status.mjs",
+    "./freshness-trace": "./src/freshness-trace.mjs",
+    "./ui-state": "./src/ui-state.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/amounts.mjs && node --check src/ports.mjs && node --check src/fee-policy.mjs && node --check src/flow-budget.mjs && node --check src/closure-budget.mjs && node --check src/wide-price.mjs && node --check src/policy-config.mjs && node --check src/seed-budget.mjs && node --check src/source-manifest.mjs && node --check src/freshness.mjs && node --check src/log-planner.mjs && node --check src/reference-policy.mjs && node --check src/report-ledger.mjs && node --check src/price-source.mjs && node --check src/source-rights.mjs && node --check src/transactions.mjs && node --check src/scheduler.mjs && node --check src/indexing.mjs && node --check src/jobs.mjs && node --check src/quota.mjs && node --check src/catchup.mjs && node --check src/keeper-tick.mjs && node --check src/archive.mjs && node --check src/backup.mjs && node --check src/ops-status.mjs && node --check src/freshness-trace.mjs && node --check src/ui-state.mjs"
+  }
+}

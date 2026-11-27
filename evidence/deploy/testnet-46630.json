@@ -1,0 +1,23 @@
+{
+  "chainId": 46630,
+  "deployer": "0x6c3659988bd5f9e94f927b3fd7d0ee3746f8d399",
+  "treasury": "0xf6e272fbf862ae055949c61bc41e6395dfe20841",
+  "serviceRecipient": "0x58cd82a008cb9a6c0c605991b40a09bd6aa1a6fc",
+  "feeToken": "0xe683f39fbaf9ced50c0ac2fd56c2032c58d82150",
+  "permit2": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+  "safetyController": "0x2ae05b4e1444bf99015a5f468841358d6cf1060d",
+  "assetRegistry": "0xcde91d2b3295894d5594878405970de2ca59e5ab",
+  "calendarRegistry": "0xc392ddb15ec4350d02f92254ce28619d7435d671",
+  "sessionRegistry": "0x33aaf578f4eca0104b500e16b135362e4111d3c8",
+  "poolManager": "0x772978bc1690c690dd42f48a8eef27af7bba1e34",
+  "positionManager": "0xbbc89463628525d638da3b2b3e62c396c352fb7b",
+  "hookDeployer": "0x9777863315a2c30474c273116443c15d99d573fc",
+  "auctionRegistry": "0x3acf336b817216d4a37b4d6f2cba44d2cd1b9f83",
+  "auctionFactoryModule": "0xa5b3d599db1dae73e67cb78f69bf35b55ad080c5",
+  "modeEvaluator": "0x4e0feb8668490a1b3a012a5d7770c57124bd304a",
+  "poolFactory": "0xe2d4b96ab395f8c30e4cbf5e1506f9f1395a7ce5",
+  "weth": "0xace957a8e7f4dd0b20056ce60416b99441390b4a",
+  "router": "0xe4d5117e1ca595795c1fb8c716f15a7d98abc1b6",
+  "status": "REHEARSAL",
+  "note": "FeeToken zero means FeeTokenNotBound fail-closed; PRICE_GUARDED remains blocked."
+}

@@ -1,0 +1,23 @@
+{
+  "chainId": 4663,
+  "assetId": "0x846db71c8d321ca12d7708c8158112a62f5c770799bbb1e9786beb977c0e6746",
+  "calendarRegistry": "0x394983bff2715d57197389f323d807b0d61c05a3",
+  "rootOperationId": "0x39f18ce8a154b15b8367ce877d7e90ba0ebe35828aff4d181cdd0c4e3bd3fb68",
+  "root": "0x6c4ebe1609026e3960c84713e403cc0c310ec737bc7f5ed3eb96d4c170f74b32",
+  "datasetHash": "0x8cf3262fd7c0b3cf5ee44c70f25727cc079c19ae48bf4987f47937f5a3ed5f71",
+  "leafCount": 171,
+  "year": 2026,
+  "coverageStart": 1793419842,
+  "coverageEnd": 1798603842,
+  "queuedAt": 1793419542,
+  "queuedTxHash": "0x0f327ff121e07a631c282d427040c6be766510fb6bfe83035170af4dcab4a08f",
+  "queuedBlock": 102270143,
+  "eta": 1793419542,
+  "expiry": 1794024342,
+  "stage": "INTERVAL_ACTIVE",
+  "assetLabel": "AAPL",
+  "updatedAt": "2026-11-02T09:29:21.127Z",
+  "rootActivatedAt": 1793419544,
+  "intervalActivatedAt": 1793611762,
+  "activePhase": 1
+}

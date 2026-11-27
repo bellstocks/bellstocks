@@ -1,0 +1,18 @@
+{
+  "weth": {
+    "token": "0x45b4bf15c1cb91442a62620441dbc0b6486dfebe",
+    "descriptorId": "0xa66725342d4aa3ce04be7db30fc3ecce709d236b5d2923d43753c0b9e3d85fcd",
+    "isStock": false
+  },
+  "stock": {
+    "token": "0x167aaaeaf6657d1f09dd00fa76a4960011af43ad",
+    "descriptorId": "0x360cf70000120cacd146d6ae8582d9f7f110953020f59a7d0fa65764b4db96d5",
+    "isStock": true,
+    "directAdapter": "0x05b7cad0d07fd6f15dee724060508676ccb5bce2",
+    "regularAdapter": "0xdf99372b5edebcdf3b23e8f803b7d3b3e265a881",
+    "extendedAdapter": "0xa7ac09b83be05d74d999c6c2165f5d310d69eba1"
+  },
+  "registryAddress": "0x3b71543bd71b9d4c9678216d338611236a37b380",
+  "chainId": 46630,
+  "admittedAt": "2026-10-29T02:19:16.173Z"
+}

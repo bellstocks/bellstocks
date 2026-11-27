@@ -1,0 +1,152 @@
+{
+  "chainId": 4663,
+  "verifiedAt": "2026-11-06",
+  "status": "PRODUCTION_DEPLOYED",
+  "sourceCommit": "ddde998",
+  "manifestHash": "0x5c9eefb095e1b3bad200568d4666ebc6adc10e496db0c0ddce072e32b126ecda",
+  "deployer": "0x6c3659988bd5f9e94f927b3fd7d0ee3746f8d399",
+  "blocks": {
+    "first": null,
+    "last": null,
+    "verifiedAtBlock": 107254141
+  },
+  "contracts": {
+    "safetyController": {
+      "address": "0x7243cf13f0308edd4a0397551042fea3cf9da179",
+      "codeBytes": 5292,
+      "codeHash": "0xf98ef5720cc4196f2f20048991dd2ce1e8a523369ea3c777b2852cd152187904"
+    },
+    "assetRegistry": {
+      "address": "0x0d9c0c8b2065b08a8ad4abc861eb128385ef18c6",
+      "codeBytes": 12798,
+      "codeHash": "0xd7dec7d370caca2f5b1e329b8c74da471f2b35ff60269b3410b22927c3d762bd"
+    },
+    "calendarRegistry": {
+      "address": "0x394983bff2715d57197389f323d807b0d61c05a3",
+      "codeBytes": 10849,
+      "codeHash": "0x6a525c8488c7cdae3393dae4ef24e47804ee90831f7c7b858ea75644a9cedafb"
+    },
+    "sessionRegistry": {
+      "address": "0x5f1b0212dc6167cbc1883f910640a685b1243795",
+      "codeBytes": 23800,
+      "codeHash": "0xa67aa39326d006cf27c39957969e779890817a842a98365194c49fc093a2e097"
+    },
+    "poolManager": {
+      "address": "0x8b26fefa276860592d45114cb30b335dddd87b56",
+      "codeBytes": 19725,
+      "codeHash": "0x0bf83f181a7d2aff4ce1a784de724f5bf88afa58c77cf9b5d64d09415a4c729d"
+    },
+    "positionManager": {
+      "address": "0x84da249aafa359886c6a2ae1ebdc78a6059b662d",
+      "codeBytes": 20664,
+      "codeHash": "0x27cad064438e815b2fc990ed3a4e17868720b71225f657a10457e34cbb6166b6"
+    },
+    "hookDeployer": {
+      "address": "0x050a5eba02947cfff5a780534773e82ef7a5024c",
+      "codeBytes": 3795,
+      "codeHash": "0x9c8aadaf4b6446b8991b463bef72bad93ddc4db4d2d1b9c335895b5485dd3e41"
+    },
+    "poolFactory": {
+      "address": "0xcf3e5c2ae1915631055ca47aaf353f4d2743af50",
+      "codeBytes": 22498,
+      "codeHash": "0x446749e336d1e71a866229d1a686150524fc68963208e87c49ccfd282d312975"
+    },
+    "weth": {
+      "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "codeBytes": 2202,
+      "codeHash": "0x5706be52f64875fee65a2cec0d80e47a23d8793cbe85d214b48445e2d05f5353"
+    },
+    "router": {
+      "address": "0x178d78419e8b7cd1f5e1e4a65f71d86c7f6516d5",
+      "codeBytes": 9505,
+      "codeHash": "0x38148d7db1d6656af4f566752832450cc8f61db7ca8c56331b355b7dfabab036"
+    },
+    "modeEvaluator": {
+      "address": "0xcdab1f3b607190c3e64af70e3a988cb05050bb37",
+      "codeBytes": 14030,
+      "codeHash": "0x743105f46008f9ab255cba5b578b94473e16849d0a113c623b0eeb4e1c793b69"
+    },
+    "policyOracle": {
+      "address": "0x44690b07840c45726d33515df8570be1a51c275b",
+      "codeBytes": 19031,
+      "codeHash": "0x0e338c738a8ea9b1b83684fa7f7095a239ce15ad4c38700b161c98d67d61b69e"
+    },
+    "auctionRegistry": {
+      "address": "0x0e8515551a9de41fff251705e34a16b20ce9ee95",
+      "codeBytes": 818,
+      "codeHash": "0x65aed5787ad4d6cee584669773a1799ccdac8576157bfab56cf07fca4c04d426"
+    },
+    "auctionFactoryModule": {
+      "address": "0x8673e11b49137c27be36f4479f83b7690c2a089a",
+      "codeBytes": 17107,
+      "codeHash": "0x3ef6305aa3f9decaceb1119cce15a3d3e4e3b348b819db59adc8d4692d823c62"
+    },
+    "feeToken": {
+      "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "codeBytes": 170,
+      "codeHash": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+      "decimals": 6,
+      "label": "PRODUCTION_FEE_TOKEN"
+    },
+    "policyDependencyReader": {
+      "address": "0xE950EFEa664E2A59eFeA5aa4dE90ac5CDEABf205",
+      "codeBytes": 9303,
+      "codeHash": "0x230e738e9eae2c95891f48cc48cb31b1e8c3a0ceb01a231d2de8d962d2f62cc4"
+    }
+  },
+  "wiringChecks": {
+    "router.poolManager": "0x8b26FEfa276860592D45114Cb30B335DdDd87B56",
+    "router.canonicalWeth": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+    "positionManager.poolManager": "0x8b26FEfa276860592D45114Cb30B335DdDd87B56",
+    "positionManager.WETH9": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+    "positionManager.permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "poolFactory.hookDeployer": "0x050A5eBA02947CfFf5A780534773E82Ef7a5024c",
+    "poolFactory.positionManager": "0x84da249Aafa359886C6A2Ae1ebDC78a6059B662D",
+    "poolFactory.serviceToken": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    "hookDeployer.factory": "0xcf3E5C2ae1915631055ca47aAf353f4d2743aF50",
+    "hookDeployer.sessionRegistry": "0x5F1b0212dc6167CBC1883f910640A685B1243795",
+    "sessionRegistry.assetRegistry": "0x0D9C0c8b2065b08A8aD4Abc861eB128385Ef18C6",
+    "sessionRegistry.calendarRegistry": "0x394983BfF2715d57197389F323d807b0D61c05a3",
+    "assetRegistry.safetyController": "0x7243cF13f0308edd4A0397551042FeA3Cf9da179",
+    "calendarRegistry.safetyController": "0x7243cF13f0308edd4A0397551042FeA3Cf9da179",
+    "poolManager.owner": "0x6C3659988bd5f9E94F927B3FD7d0Ee3746f8d399",
+    "hookDeployer.modeEvaluator": "0xcDAb1F3B607190C3e64aF70E3A988cB05050BB37",
+    "hookDeployer.policyOracle": "0x44690b07840c45726D33515Df8570be1A51C275b",
+    "policyOracle.dependencyReader": "0xE950EFEa664E2A59eFeA5aa4dE90ac5CDEABf205",
+    "auction.factoryWiring": {
+      "deployerRegistry": "0x0e8515551a9de41FFF251705E34a16b20Ce9eE95",
+      "deployerModule": "0x8673e11b49137C27Be36F4479f83b7690c2a089a",
+      "registryFactory": "0xcf3E5C2ae1915631055ca47aAf353f4d2743aF50",
+      "registryModule": "0x8673e11b49137C27Be36F4479f83b7690c2a089a",
+      "moduleFactory": "0xcf3E5C2ae1915631055ca47aAf353f4d2743aF50",
+      "moduleRegistry": "0x0e8515551a9de41FFF251705E34a16b20Ce9eE95"
+    },
+    "safetyController.roles": {
+      "governance": "0x6C3659988bd5f9E94F927B3FD7d0Ee3746f8d399",
+      "guardian": "0x072f9d4165DccBD9172023601d07bCE2FCF37072",
+      "treasury": "0xF6e272FBF862AE055949C61BC41E6395dfE20841",
+      "distinct": true
+    },
+    "factory.liquidityMode": 0,
+    "factory.serviceFee": "49000000",
+    "factory.serviceRecipient": "0x58Cd82a008cB9a6c0c605991b40a09BD6aa1a6fC",
+    "factory.profileHash": "0x80dab6f04a57d9820f312fb74c652b186851b1ec08b779500e0a149088b33845",
+    "hookDeployer.templateCodeHash": "0xa1028906bf7a531090ed71e04641f8504ba9d061b3269f9d4f78a70b222e69c9",
+    "weth.symbol": "WETH",
+    "weth.decimals": 18
+  },
+  "gas": {
+    "txCount": 0,
+    "used": "0",
+    "priceWei": "0",
+    "costEth": "0"
+  },
+  "notCovered": [
+    "Neither pool class guarantees a fixed or maximum loss; AMM liquidity, price divergence, arbitrage, and market depth remain economic risks",
+    "Deployed profile is PUBLIC only (liquidityMode=0, treasuryAdapter=0): the TREASURY_ONLY path has no live deployment",
+    "A pool still requires admitted assets, a valid calendar, user seed funds, and available swap liquidity",
+    "The keeper provides public status and pool discovery; pool swaps read their policy directly from the deployed hook",
+    "PoolManager ownership is held by the deployer; a handover to governance has not run",
+    "Stock token rights and entitlements are NOT verified by this script; it only proves the contracts are wired"
+  ]
+}

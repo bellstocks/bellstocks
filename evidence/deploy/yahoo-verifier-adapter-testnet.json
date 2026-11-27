@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "network": "Robinhood Chain testnet (46630), rehearsing canonical mainnet AAPL token identity",
+  "recordedAt": "2026-10-27T09:39:42.499Z",
+  "canonicalIdentity": {
+    "stockTokenMainnet": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+    "symbol": "AAPL",
+    "uiMultiplierLiveAtRecord": "1000566080061092436",
+    "canonicalTokenId": "0x87795462123f9c80baf6774787eabcc72d71b86a1d5119f2d0cda06f860a3e5b"
+  },
+  "reporter": {
+    "address": "0x6C8bAF28eA08DD00A1A64EE350167A70A7b3E98a",
+    "keyLocation": ".env YAHOO_REPORTER_PRIVATE_KEY (separate from DEPLOYER_PRIVATE_KEY/governance)",
+    "fundedWith": "0.004 ETH testnet native",
+    "fundingTxHash": "0x7b8ede95f483c415c7162a92483e8ecd445a6baa035155d33eebd2ff4d22cd81"
+  },
+  "verifier": {
+    "contract": "YahooSourceVerifier",
+    "address": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "deployTxHash": "0xa173b5949fbe07be37c0402597285803dbbd4d60dc5cbe19334d5e260080c4ba",
+    "blockNumber": "143467638",
+    "codeHash": "0xca494970667094bb59a5dfce4376451c811895cd80d90bddbdfeeca4dbafae1a",
+    "onchainReporterVerified": true,
+    "eip712ChainIdBinding": 46630
+  },
+  "adapter": {
+    "contract": "YahooAttestedSourceAdapter",
+    "mode": "directPrice",
+    "address": "0xdcc4fa3e0fa29361616799a891cc1dd2eaf61806",
+    "deployTxHash": "0xbf7690c67932fe1eaacca3b64172a35f2441757cd41e66922db62790b9cc77bf",
+    "blockNumber": "143472694",
+    "sourceConfigHash": "0x94ed50550c72321af97318e3e9fb784a53171e24944d922d0246cd49940d1f1c",
+    "onchainFingerprint": "0x73088b875af88ad00fd483d0e27caf7a37054db6687e188728fb6b3bbc25935d",
+    "onchainBindingVerified": true
+  },
+  "firstLivePublication": {
+    "method": "publishDirect",
+    "txHash": "0x6f8a943ad31beb41eec4923be6e4b61d822d3a63c3646bcfe2af67f115250a83",
+    "blockNumber": "143492873",
+    "status": "success",
+    "underlyingUsdPriceRaw18": "343300000000000000000",
+    "adjustedPrice18": "342944023940939432439",
+    "observedAt": "1793089910",
+    "quoteAgeSeconds": 80,
+    "yahooPhase": "PRE",
+    "yahooSourceSignedByYahoo": false,
+    "attestation": "BELL reporter EIP-712 (verifier chainId 46630)",
+    "adapterReadCurrentVerified": true
+  },
+  "sourceFixes": [
+    "packages/protocol/src/yahoo-quote.mjs now sets includePrePost=true so premarket/after-hours candles are returned outside 09:30-16:00 ET (previously all such fetches failed the 120s freshness policy)",
+    "publish-yahoo-direct.mjs pins the signature domain to the verifier's deployment chainId (46630) while the canonical token identity remains mainnet 4663"
+  ],
+  "trustBoundary": {
+    "yahooSignature": false,
+    "bellReporterEip712Attestation": true,
+    "reporterSeparateFromGovernance": true
+  },
+  "nextSteps": [
+    "BLOCKED: a stock descriptor cannot be queued usefully yet. Three things must be true at once: a real stock token with code on 46630 (the official Robinhood assets API lists all 195 assets on chainId 4663 only), a committed CalendarRegistry root (currentInterval is all zeros), and a source sample inside the 120-second policy (the newest direct sample was already 5500 seconds old when traced on 2026-10-27).",
+    "AaplTestnetFacade 0x64a82eb01d7c7310ef1bc5f0055f758409d45c63 must NOT be queued as a stock descriptor. It exists only to satisfy the stream adapter constructor stockToken.code.length check and is not a Robinhood Stock Token.",
+    "Refresh the Yahoo direct sample and then submit a stream-scope report to SessionRegistry once an admitted stock descriptor and calendar interval exist.",
+    "createAndSeed the first pool only after swap enforcement M05-05 lands; BellHook SWAP_EXECUTION_READY is false and every swap callback reverts HookNotImplemented().",
+    "Mainnet deployment requires owner-approved funding and is not covered by this rehearsal. No Mainnet Yahoo adapter has ever been deployed; mainnet-yahoo-preflight.mjs no longer accepts placeholder addresses.",
+    "See docs/CURRENT-STATE.md for the full traced state."
+  ],
+  "streamAdapters": [
+    {
+      "scope": 1,
+      "label": "regular",
+      "feedId": "0xe0191b64923c20f5760f4993778c3fb836c4d6d27b35733bc4cd73dc27e65e2b",
+      "sourceConfigHash": "0xc51b2a0c411fab734dcc1b3ee3dc6afe8c08b985a9572d51377e81b6f3b73fc4",
+      "adapterAddress": "0x00a7e4845a25cbed8f15510d4b2ead9ec37c0ccd",
+      "deployTxHash": "0x11ea7fdef5c81e9daacdcc15453c018b6661b1526698a4f993bf55035107c777",
+      "blockNumber": "143520703"
+    },
+    {
+      "scope": 2,
+      "label": "extended",
+      "feedId": "0x6db5b18a4a76ac8566c730fdd2ffd64b80bd0147bfb259fc66da07e94f2df3f9",
+      "sourceConfigHash": "0xf03cff5d6f15b8939cef00a3318fcfece9474e5276343081713be392309991d2",
+      "adapterAddress": "0x71ed9d187628fbd2bbd7f7c9d8aeb80b1b12f03c",
+      "deployTxHash": "0xa398aa7293e08584d32e1fa42629704dfe6ef717c3ad87ab1b06ee33ed2d9d0d",
+      "blockNumber": "143520709"
+    },
+    {
+      "scope": 3,
+      "label": "overnight",
+      "feedId": "0xc53ab9c00f4880b51930f871ce0fcc6535320baf011fcb6d362f9b07950ed791",
+      "sourceConfigHash": "0xd986b73c63965b654fa564ff8179139dfbdeeb958ac9bb19203e904f240cbb4c",
+      "adapterAddress": "0x86da1e4a1b2a20321ad7cd9eec5b99061ba4ccf6",
+      "deployTxHash": "0xe9bd54d2e016fc288fc5edd62662b0aaed877e1cad420775abb45c48eef4f105",
+      "blockNumber": "143520718"
+    }
+  ],
+  "aaplTestnetFacade": {
+    "address": "0x64a82eb01d7c7310ef1bc5f0055f758409d45c63",
+    "deployTxHash": "0x78587752bb40442be0ecad06fca1fe4118e6e8b17432b6397d47786be0bfa4e0",
+    "symbol": "AAPL-RH-FACADE",
+    "isCanonicalToken": false,
+    "reason": "Mainnet AAPL has no Testnet deployment; the stream-mode adapter constructor requires stockToken_.code.length != 0 on the deployment chain. This facade satisfies that check without claiming canonical identity."
+  },
+  "tracedAt": "2026-10-27",
+  "traceNotes": {
+    "directSampleAtTrace": {
+      "price18": "342944023940939432439",
+      "observedAt": 1793089910,
+      "ageSeconds": 5500,
+      "validUntil": 1793090030,
+      "expired": true
+    },
+    "streamAdaptersHaveNoSample": "readCurrent() reverts WrongAdapterMode() on scope 1/2/3 because they are not direct mode",
+    "descriptorStatus": "descriptorIdForToken returns zero for the AAPL facade and for mBELL; only WETH counterasset is ACTIVE",
+    "calendarStatus": "CalendarRegistry.currentInterval(WETH) returns session=0, startAt=0, endAt=0, leafHash=0x0",
+    "sessionHealth": "SessionRegistry.health(WETH) ready=false, refreshedAt=0 (refreshHealth has never succeeded)"
+  }
+}

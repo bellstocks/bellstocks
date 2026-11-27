@@ -1,0 +1,23 @@
+{
+  "chainId": 4663,
+  "assetId": "0x8be195d306480811443a54e01bb2e8dc85444fa62a7addc55c347ca50ee3fe8b",
+  "calendarRegistry": "0x394983bff2715d57197389f323d807b0d61c05a3",
+  "rootOperationId": "0x61d2aea56bf1cefb4780e39e7f570e15a036213bfbc9a1a40b1c97c52abb274b",
+  "root": "0x6cbb137cab75dad0002b08709459c074d3d13818809b59d346a4f1e4e1b8be07",
+  "datasetHash": "0xa86577a9510dd5a2020e499d2c74ca967aadeed5f509c3e83c0ed36a598b1284",
+  "leafCount": 171,
+  "year": 2026,
+  "coverageStart": 1793419847,
+  "coverageEnd": 1798603847,
+  "queuedAt": 1793419547,
+  "queuedTxHash": "0x4e67aee143d4ef8ca305e0de5e127a9d04df6b88db882fb3619e08d12c352557",
+  "queuedBlock": 102270192,
+  "eta": 1793419547,
+  "expiry": 1794024347,
+  "stage": "INTERVAL_ACTIVE",
+  "assetLabel": "NVDA",
+  "updatedAt": "2026-11-02T09:29:25.635Z",
+  "rootActivatedAt": 1793419550,
+  "intervalActivatedAt": 1793611766,
+  "activePhase": 1
+}

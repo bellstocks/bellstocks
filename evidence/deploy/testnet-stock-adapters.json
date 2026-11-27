@@ -1,0 +1,49 @@
+{
+  "stockToken": "0x167aaaeaf6657d1f09dd00fa76a4960011af43ad",
+  "directAdapter": "0x05b7cad0d07fd6f15dee724060508676ccb5bce2",
+  "regularAdapter": "0xdf99372b5edebcdf3b23e8f803b7d3b3e265a881",
+  "extendedAdapter": "0xa7ac09b83be05d74d999c6c2165f5d310d69eba1",
+  "directWire": {
+    "kind": 1,
+    "phaseScope": 0,
+    "endpoint": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "feedId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "schema": 0,
+    "decimals": 18,
+    "priceBasis": 2,
+    "heartbeatSec": 120,
+    "expectedCodeHash": "0xca494970667094bb59a5dfce4376451c811895cd80d90bddbdfeeca4dbafae1a",
+    "expectedImplementation": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "canonicalTokenId": "0x991d86a61caefa98be927cfc6bdaf9196fe473ca4f9a18bcb76ac3b2c20ac797"
+  },
+  "regularWire": {
+    "kind": 3,
+    "phaseScope": 1,
+    "endpoint": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "feedId": "0xe0191b64923c20f5760f4993778c3fb836c4d6d27b35733bc4cd73dc27e65e2b",
+    "schema": 12,
+    "decimals": 18,
+    "priceBasis": 1,
+    "heartbeatSec": 120,
+    "expectedCodeHash": "0xca494970667094bb59a5dfce4376451c811895cd80d90bddbdfeeca4dbafae1a",
+    "expectedImplementation": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "canonicalTokenId": "0x991d86a61caefa98be927cfc6bdaf9196fe473ca4f9a18bcb76ac3b2c20ac797"
+  },
+  "extendedWire": {
+    "kind": 3,
+    "phaseScope": 2,
+    "endpoint": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "feedId": "0x6db5b18a4a76ac8566c730fdd2ffd64b80bd0147bfb259fc66da07e94f2df3f9",
+    "schema": 12,
+    "decimals": 18,
+    "priceBasis": 1,
+    "heartbeatSec": 120,
+    "expectedCodeHash": "0xca494970667094bb59a5dfce4376451c811895cd80d90bddbdfeeca4dbafae1a",
+    "expectedImplementation": "0x20a066123c260bc6c5253f75e261c5056fde4bea",
+    "canonicalTokenId": "0x991d86a61caefa98be927cfc6bdaf9196fe473ca4f9a18bcb76ac3b2c20ac797"
+  },
+  "directWireHash": "0x4d2ab25d36af413d9682787c57f8be457672413e556dc1395ba305626cc1b0e2",
+  "regularWireHash": "0x802a019ef8108b9b84fbc6441f7ac7d8ecc856f724488cd08855e28a060511f4",
+  "extendedWireHash": "0xd9136980c4fe75b9acca4c81b37a7dc10d076dce0ad8c5d65cc3369843260db6",
+  "deployBlock": 143987971
+}
