@@ -1,7 +1,5 @@
 # BELL Stocks
 
-A source-based fork of [bellstocks.tech](https://www.bellstocks.tech/), using the original Next.js App Router application, graphics, fonts, animations, responsive layouts, and client interactions.
-
 ## Run
 
 Requires Node.js 22.18 or newer and npm.
